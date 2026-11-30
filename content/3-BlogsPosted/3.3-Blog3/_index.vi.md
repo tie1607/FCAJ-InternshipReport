@@ -113,4 +113,3 @@ Nếu đã dùng Terraform cho dự án thực tế, bạn thấy phần nào kh
 - [AWS Docs — Đồng bộ Knowledge Base](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-direct-ingestion.html)
 - [AWS Docs — WAF cho CloudFront](https://docs.aws.amazon.com/waf/latest/developerguide/how-aws-waf-works-resources.html)
 
-#AWS #Terraform #IaC #AmazonBedrock #RAG #GitHubActions #DevOps

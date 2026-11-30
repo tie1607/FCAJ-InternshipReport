@@ -113,4 +113,3 @@ If you have used Terraform on a real project, which part was hardest to manage: 
 - [AWS Docs — Knowledge Base direct ingestion](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-direct-ingestion.html)
 - [AWS Docs — WAF for CloudFront](https://docs.aws.amazon.com/waf/latest/developerguide/how-aws-waf-works-resources.html)
 
-#AWS #Terraform #IaC #AmazonBedrock #RAG #GitHubActions #DevOps

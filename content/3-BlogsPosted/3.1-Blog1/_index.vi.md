@@ -89,5 +89,3 @@ Khi chatbot đã trả lời được từ tài liệu, bước tiếp theo có 
 Nếu triển khai trong công ty, bạn muốn bắt đầu với tài liệu nhân sự, quy trình vận hành hay hướng dẫn sản phẩm?
 
 **Tài liệu tham khảo:** AWS Docs — Amazon Bedrock Knowledge Bases, RetrieveAndGenerate; AWS Security Reference Architecture — Data and retrieval.
-
-#AWS #AmazonBedrock #RAG #GenerativeAI #EnterpriseAI

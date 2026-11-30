@@ -114,4 +114,3 @@ If you picked one task for an agent to do first in your company, would it be loo
 
 **References:** AWS Docs — Amazon Bedrock AgentCore Gateway, Identity, Policy; Amazon Bedrock — Return of control and Server-side tool use.
 
-#AWS #AmazonBedrock #AgentCore #MCP #AIAgent #EnterpriseAI

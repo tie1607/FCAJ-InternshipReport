@@ -114,4 +114,3 @@ Nếu chọn một việc cho agent làm trước trong công ty, bạn sẽ ch�
 
 **Tài liệu tham khảo:** AWS Docs — Amazon Bedrock AgentCore Gateway, Identity, Policy; Amazon Bedrock — Return of control và Server-side tool use.
 
-#AWS #AmazonBedrock #AgentCore #MCP #AIAgent #EnterpriseAI

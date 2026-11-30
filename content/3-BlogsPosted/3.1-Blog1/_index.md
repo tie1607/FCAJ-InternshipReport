@@ -89,5 +89,3 @@ Once the chatbot can answer from documents, the next step could be letting an ag
 If you rolled this out in your company, would you start with HR documents, operational procedures or product guides?
 
 **References:** AWS Docs — Amazon Bedrock Knowledge Bases, RetrieveAndGenerate; AWS Security Reference Architecture — Data and retrieval.
-
-#AWS #AmazonBedrock #RAG #GenerativeAI #EnterpriseAI
