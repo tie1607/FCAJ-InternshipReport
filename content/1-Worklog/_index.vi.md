@@ -21,6 +21,6 @@ Worklog 12 tuần (15/09/2026 – 29/11/2026) theo lộ trình học AWS ưu ti�
 | 9 | [Monitoring, Logging và Auditing](1.9-week9/) | 05/11/2026 – 10/11/2026 |
 | 10 | [AWS IoT Core, MQTT và Data Pipeline](1.10-week10/) | 11/11/2026 – 17/11/2026 |
 | 11 | [Security, Cost Optimization và Well-Architected](1.11-week11/) | 18/11/2026 – 23/11/2026 |
-| 12 | [Capstone: Student Market](1.12-week12/) | 24/11/2026 – 29/11/2026 |
+| 12 | [Capstone: Student Flae Market](1.12-week12/) | 24/11/2026 – 29/11/2026 |
 
 Với mỗi tuần, bằng chứng cần có là tập ghi chú, một bảng so sánh hoặc sơ đồ, và các câu hỏi tự kiểm tra. AWS credential, private key, certificate và các secret khác không bao giờ được đưa vào worklog.

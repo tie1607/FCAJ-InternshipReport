@@ -12,7 +12,7 @@ pre: " <b> 1.12. </b> "
 
 ## Mục tiêu tuần 12
 
-- Tổng hợp toàn bộ chương trình bằng cách phân tích, giải thích và rà soát kiến trúc AWS của **Student Market** — một chợ đồ cũ dành cho sinh viên (sách giáo trình, tài liệu học tập, đồ đã dùng) với frontend Next.js và REST API ASP.NET Core (.NET 8).
+- Tổng hợp toàn bộ chương trình bằng cách phân tích, giải thích và rà soát kiến trúc AWS của **Student Flae Market** — một chợ đồ cũ dành cho sinh viên (sách giáo trình, tài liệu học tập, đồ đã dùng) với frontend Next.js và REST API ASP.NET Core (.NET 8).
 - Ánh xạ từng thành phần của dự án về lại các nhóm dịch vụ AWS đã học trong 12 tuần.
 - Xác định phần nào của dự án sẽ tiếp tục phát triển trong vòng lặp tiếp theo và điều gì cần thay đổi.
 

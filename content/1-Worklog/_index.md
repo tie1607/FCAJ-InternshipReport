@@ -21,6 +21,6 @@ This 12-week worklog (15/09/2026 – 29/11/2026) follows a theory-first AWS lear
 | 9 | [Monitoring, Logging, and Auditing](1.9-week9/) | 05/11/2026 – 10/11/2026 |
 | 10 | [AWS IoT Core, MQTT, and Data Pipelines](1.10-week10/) | 11/11/2026 – 17/11/2026 |
 | 11 | [Security, Cost Optimization, and Well-Architected](1.11-week11/) | 18/11/2026 – 23/11/2026 |
-| 12 | [Capstone: Student Market](1.12-week12/) | 24/11/2026 – 29/11/2026 |
+| 12 | [Capstone: Student Flae Market](1.12-week12/) | 24/11/2026 – 29/11/2026 |
 
 For every week, the expected evidence is a set of notes, a comparison table or diagram, and self-review questions. AWS credentials, private keys, certificates, and other secrets must never be included in the worklog.

@@ -12,7 +12,7 @@ pre: " <b> 1.12. </b> "
 
 ## Week 12 Objectives
 
-- Consolidate the whole programme by analysing, explaining, and reviewing the AWS architecture of **Student Market** — a second-hand marketplace for students (textbooks, study materials, used items) with a Next.js frontend and an ASP.NET Core (.NET 8) REST API.
+- Consolidate the whole programme by analysing, explaining, and reviewing the AWS architecture of **Student Flae Market** — a second-hand marketplace for students (textbooks, study materials, used items) with a Next.js frontend and an ASP.NET Core (.NET 8) REST API.
 - Map every component of the project back to the AWS service groups studied during the twelve weeks.
 - Identify where the next iteration of the project would grow, and what would need to change.
 
