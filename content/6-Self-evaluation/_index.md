@@ -8,9 +8,9 @@ pre: " <b> 6. </b> "
 
 During my internship at **Amazon Web Services Vietnam Co., Ltd.** (the **Workforce Bootcamp – First Cloud AI Journey** program) from **14/09/2026** to **14/12/2026**, I had the opportunity to learn, practice, and apply the knowledge acquired in school to a real-world working environment.
 
-I participated in building **Student Flea Market (Student Market)** — a secondhand marketplace for students with a Next.js frontend, an ASP.NET Core backend, and serverless infrastructure on AWS — from architecture design and Infrastructure as Code to production deployment, security, monitoring, and cost optimization. Through this project, I improved my skills in **full-stack development, cloud architecture design, AWS security, system operations, technical documentation, and teamwork**.
+I participated in the development of the **Student Flea Market (Student Market)**—a second-hand marketplace platform for students using a Next.js frontend, an ASP.NET Core backend, and a serverless infrastructure on AWS. My involvement spanned the entire lifecycle: from architectural design, writing Infrastructure as Code, and deploying to production, to implementing security measures, monitoring, and optimizing costs. Through this project, I strengthened my skills in **back-end programming, cloud architectural design, system operations, technical documentation, and teamwork**.
 
-In terms of work ethic, I always strived to complete tasks well, complied with workplace regulations, and actively engaged with colleagues to improve work efficiency.
+Regarding my professional approach, I always strive to perform my duties well, adhere to internal regulations, and engage actively with colleagues to enhance work efficiency. I also contribute ideas toward project development, helping to make the project stand out.
 
 ### Technologies applied in the project
 
@@ -48,13 +48,11 @@ To objectively reflect on my internship period, I would like to evaluate myself 
 
 * Understood how to design a complete serverless system on AWS and deploy it to production with Infrastructure as Code.
 * Weighed cost when choosing the architecture (Vercel, Supabase, and Lambda instead of Amplify, RDS, and EC2) to fit the credit budget.
-* Focused on security: private buckets, secrets in SSM, WAF, least privilege, and an audit trail.
 * Kept a complete worklog and deployment/operations documentation that the team can follow.
 
 ### Needs Improvement
 
-* Strengthen discipline and strictly comply with the rules and schedules of the company or any organization.
 * Improve problem-solving by analyzing technical limits earlier (for example, SignalR cannot run on API Gateway + Lambda) instead of discovering them after deployment.
 * Add end-to-end and integration tests for real flows (Google sign-in, image upload, two-user chat) before release.
-* Track technology lifecycles (the `dotnet8` runtime end of support, container image vulnerabilities) and update in time.
+* Improve the assessment of feature feasibility; strike a better balance between innovation and practical implementation when developing project features.
 * Communicate better in daily work: report progress and agree on changes with the team before merging.

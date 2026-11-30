@@ -1,21 +1,21 @@
 ---
-title : "API serverless: SSM, Lambda và API Gateway"
-date : 2024-01-01
-weight : 4
-chapter : false
-pre : " <b> 5.4. </b> "
+title: "Database, Secrets & Serverless API"
+date: 2026-11-30
+weight: 4
+chapter: false
+pre: " <b> 5.4. </b> "
 ---
 
-Toàn bộ API ASP.NET Core chạy trong một hàm Lambda (`AddAWSLambdaHosting(LambdaEventSource.HttpApi)`) phía sau API Gateway HTTP API. Khi cold start, API nạp secret từ SSM Parameter Store, nên template không chứa giá trị secret nào.
+Trong **Student Flea Market**, toàn bộ ASP.NET Core 8 Web API chạy dưới dạng một hàm **AWS Lambda** theo nhu cầu (`AddAWSLambdaHosting(LambdaEventSource.HttpApi)` trong `Program.cs`) phía sau **Amazon API Gateway HTTP API** và kết nối tới **Supabase PostgreSQL**.
 
-#### Vì sao thiết kế như vậy
+### Lý do thiết kế
 
-- **HTTP API** là đủ: routing REST/JSON, CORS và throttling (20 request/giây, burst 50), không cần API key hay usage plan.
-- **Lambda on-demand** không tốn tiền khi không có traffic.
-- **SSM SecureString** mã hóa secret bằng AWS managed key `aws/ssm`; role của Lambda chỉ đọc được đúng path của mình và chỉ giải mã qua SSM.
+- **API Gateway HTTP API:** Đáp ứng đầy đủ routing REST/JSON, CORS và throttling (20 request/giây, burst 50) với chi phí thấp hơn REST API khoảng 70%, không cần API key hay usage plan.
+- **Không đặt Lambda trong VPC:** Tránh hoàn toàn chi phí NAT Gateway theo giờ (khoảng $32/tháng) trong khi vẫn kết nối ổn định tới Supabase PostgreSQL qua **transaction pooler (`cổng 6543`)**.
+- **SSM Parameter Store (`SecureString`):** Khi cold start, `Program.cs` nạp toàn bộ cấu hình tại `/student-market/dev/api` bằng `builder.Configuration.AddSystemsManager(ssmConfigPath)` (chế độ không optional — thiếu quyền hoặc thiếu khóa sẽ báo lỗi ngay). Secret không bao giờ nằm trong template CloudFormation hay biến môi trường Lambda, đồng thời dùng AWS managed key `aws/ssm` miễn phí.
 
-#### Nội dung
+### Các bước thực hiện
 
-1. [Lưu secret vào SSM Parameter Store](5.4.1-store-secrets/)
-2. [Deploy stack API](5.4.2-deploy-api/)
-3. [Kiểm tra API](5.4.3-test-api/)
+1. [Lưu Secret trong SSM Parameter Store](5.4.1-store-secrets/)
+2. [Triển khai API Stack](5.4.2-deploy-api/)
+3. [Kiểm thử API](5.4.3-test-api/)

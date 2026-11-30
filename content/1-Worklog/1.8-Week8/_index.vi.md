@@ -6,31 +6,42 @@ chapter: false
 pre: " <b> 1.8. </b> "
 ---
 
-# Tuần 8 — Infrastructure as Code: CloudFormation và AWS SAM
+# Infrastructure as Code: CloudFormation and AWS SAM
 
 **Thời gian:** 29/10/2026 – 04/11/2026
 
-## Mục tiêu tuần
+## Mục tiêu tuần 8
 
-Biết đọc template và hiểu vòng đời quản lý hạ tầng bằng mã.
+- Học cách đọc một template Infrastructure as Code và hiểu vòng đời của hạ tầng được quản lý bằng code.
+- Hiểu một change set làm gì trước khi stack update được áp dụng.
+- Nhận biết những tài nguyên còn sót lại sau khi xoá stack, và các thay đổi lệch (drift) do ai đó sửa trên console.
 
-## Nội dung học tập
+## Các nhiệm vụ trong tuần
 
-| Buổi | Ngày | Nội dung |
-|---:|---|---|
-| 1 | Thứ Năm, 29/10/2026 | Infrastructure as Code; declarative, imperative và idempotency. |
-| 2 | Thứ Sáu, 30/10/2026 | CloudFormation template: Resources, Parameters, Outputs và Conditions. |
-| 3 | Thứ Hai, 02/11/2026 | Stack, change set, update, rollback và drift. |
-| 4 | Thứ Ba, 03/11/2026 | SAM template, transform, Lambda/API resources, build, package và deploy. |
-| 5 | Thứ Tư, 04/11/2026 | DeletionPolicy, Retain/Snapshot, stack cleanup và security review. |
+| Thứ | Nhiệm vụ | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
+| --- | --- | --- | --- | --- |
+| 2 | - Học về Infrastructure as Code: cách tiếp cận declarative, imperative và idempotent | 29/10/2026 | 29/10/2026 | https://000037.awsfcaj.com/1-introduce/, https://000102.awsfcaj.com/1-introduction/ |
+| 3 | - Học về cấu trúc template CloudFormation: Resources, Parameters, Outputs và Conditions | 30/10/2026 | 30/10/2026 | https://000037.awsfcaj.com/3-cloudformationbasic/3.2-createcloudformationtemplate/ |
+| 4 | - Học về stack, change set, update, rollback và phát hiện drift | 02/11/2026 | 02/11/2026 | https://000037.awsfcaj.com/4-cloudformationadvance/4.3-driftdetection/, https://000102.awsfcaj.com/5-threetierweb/ |
+| 5 | - Học về SAM template, thuộc tính Transform, resource Lambda và API, build, package và deploy | 03/11/2026 | 03/11/2026 | https://000080.awsfcaj.com/3-deploy-lambda-function/, https://000080.awsfcaj.com/4-config-api-gw/ |
+| 6 | - Học về DeletionPolicy, Retain và Snapshot, dọn dẹp stack và rà soát template về mặt bảo mật | 04/11/2026 | 04/11/2026 | https://000037.awsfcaj.com/5-cleanup/, https://000102.awsfcaj.com/6-cleanup/ |
 
-## Setup cần biết
+Tuần này tập trung vào lý thuyết. Các liên kết tài liệu tham khảo trỏ tới phần giải thích khái niệm của từng lab FCJ; các bước thực hành được đọc để hiểu quy trình thay vì thực thi.
 
-Đọc cách cài SAM CLI và cấu trúc dự án SAM. `sam build` có thể tạo artifact cục bộ; `sam deploy` và `sam delete` tác động tài khoản thật nên không thuộc phần bắt buộc.
+## Kết quả đạt được trong tuần 8
+
+- Chú thích được một template CloudFormation và một template SAM, đánh dấu mục đích của từng phần.
+- Vẽ được vòng đời CloudFormation stack từ create qua update, rollback cho tới delete.
+- Giải thích được idempotency và viết ghi chú ngắn về việc vì sao template declarative an toàn hơn script gọi lệnh imperative.
+- Tạo và review một change set, xác định tài nguyên nào sẽ bị thay thế hoặc xoá trước khi apply.
+- Giải thích drift xuất hiện thế nào và stack update xử lý tài nguyên bị sửa ngoài template ra sao.
+- Xác định được các trường hợp tài nguyên vẫn còn lại sau khi xoá stack, và `DeletionPolicy: Retain` cùng `Snapshot` khác gì.
+- Rà soát một template về các vấn đề bảo mật như quyền wildcard, bucket public và dữ liệu không được mã hóa.
+
 
 ## Lệnh cơ bản để đọc hiểu
 
-Các lệnh dưới đây dùng để nhận diện cú pháp và tác dụng; không cần chạy nếu chưa có môi trường hoặc quyền phù hợp.
+Các lệnh dưới đây nhằm để nhận biết cú pháp và mục đích; không cần chạy nếu chưa có môi trường và quyền phù hợp.
 
 ```bash
 sam --version
@@ -40,22 +51,22 @@ aws cloudformation list-stacks
 aws cloudformation describe-stacks --stack-name STACK_NAME
 ```
 
-## Kết quả đạt được
-
-- Chú giải một CloudFormation/SAM template YAML.
-- Vẽ vòng đời CloudFormation stack.
-- Giải thích idempotency, rollback và drift.
-- Nêu trường hợp xóa stack nhưng tài nguyên vẫn tồn tại.
-
 ## Câu hỏi tự kiểm tra
 
 - Idempotency nghĩa là gì?
 - Vì sao `DeletionPolicy: Retain` cần được chú ý?
-- Change set giúp ích gì trước khi cập nhật stack?
+- Change set giúp ích gì trước khi update stack?
+- Khi nào nên dùng `DeletionPolicy: Snapshot` thay vì `Retain`?
 
 ## Nguồn học
 
-- [CloudFormation Getting Started](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/GettingStarted.html)
-- [CloudFormation Template Anatomy](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html)
-- [AWS SAM Getting Started](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-getting-started.html)
-- [DeletionPolicy attribute](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-deletionpolicy.html)
+- [Lab 37 - Infrastructure as Code with AWS CloudFormation](https://000037.awsfcaj.com/1-introduce/)
+- [Lab 37 - Basic CloudFormation](https://000037.awsfcaj.com/3-cloudformationbasic/)
+- [Lab 37 - Drift Detection](https://000037.awsfcaj.com/4-cloudformationadvance/4.3-driftdetection/)
+- [Lab 38 - AWS CDK Essentials](https://000038.awsfcaj.com/2-cdkbasic/)
+- [Lab 76 - AWS CDK Advanced](https://000076.awsfcaj.com/)
+- [Lab 80 - Deployment Automation with AWS SAM](https://000080.awsfcaj.com/3-deploy-lambda-function/)
+- [Lab 102 - Infrastructure as Code Workshop Series](https://000102.awsfcaj.com/1-introduction/)
+
+Các lab trên là tài liệu chính thức của FCJ; phần lý thuyết được ưu tiên đọc trước khi thực hành.
+

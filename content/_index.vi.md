@@ -9,15 +9,15 @@ chapter: false
 
 ## Thông tin sinh viên
 
-&emsp; **Họ và tên:** Trần Bình Minh
+&emsp; **Họ và tên:** Vũ Đinh Quang Tiến
 
-&emsp; **Số điện thoại:** 0903523399
+&emsp; **Số điện thoại:** 0707103510
 
-&emsp; **Email:** <minhtb1105@gmail.com>  
+&emsp; **Email:** <tienvdqse183672@fpt.edu.vn>  
 
 &emsp; **Trường:** FPT University
 
-&emsp; **Ngành:** Artificial Intelligence
+&emsp; **Ngành:** Software Engineer
 
 &emsp; **Lớp:** AWS092026
 

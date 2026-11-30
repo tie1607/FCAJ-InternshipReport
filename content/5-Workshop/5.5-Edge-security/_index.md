@@ -1,16 +1,18 @@
 ---
-title : "Edge security with AWS WAF"
-date : 2024-01-01
-weight : 5
-chapter : false
-pre : " <b> 5.5. </b> "
+title: "Edge Security (WAF & CloudFront)"
+date: 2026-11-30
+weight: 5
+chapter: false
+pre: " <b> 5.5. </b> "
 ---
 
-So far the API is called directly on API Gateway. In this step CloudFront becomes the only public entry point: AWS WAF filters requests, CloudFront forwards `/api/*` to API Gateway with a secret `X-Origin-Verify` header, and the API rejects calls that do not carry it.
+Up to Step 5.4, clients could call the API Gateway endpoint directly. In this step, **Amazon CloudFront** becomes the sole public entry point: **AWS WAF** inspects requests at the edge, CloudFront forwards `/api/*` to API Gateway with the shared `X-Origin-Verify` header, and `OriginVerifyMiddleware` (`StudentFleaMarket.API/Middleware/OriginVerifyMiddleware.cs`) rejects any direct origin call missing that secret using constant-time comparison (`CryptographicOperations.FixedTimeEquals`).
 
-#### 1. Create the WAF web ACL (us-east-1)
+---
 
-WAF web ACLs for CloudFront must be created in **us-east-1**.
+### 1. Deploy the AWS WAF Web ACL (`us-east-1`)
+
+AWS WAF Web ACLs attached to CloudFront (`scope: CLOUDFRONT`) **must** be deployed in **`us-east-1`**:
 
 ```powershell
 aws cloudformation deploy --template-file .\aws\iac\edge-waf.yaml `
@@ -21,13 +23,15 @@ $webAcl = (aws cloudformation describe-stacks --stack-name student-market-dev-ed
   --query "Stacks[0].Outputs[?OutputKey=='WebAclArn'].OutputValue" --output text)
 ```
 
-The web ACL has four rules: a per-IP rate limit of 500 `/api` requests per 5 minutes, the Amazon IP reputation list, the common rule set, and known bad inputs.
+The Web ACL configures **4 rules**: per-IP rate limiting (500 requests / 5 minutes on `/api/*`), Amazon IP Reputation List, Common Rule Set, and Known Bad Inputs. Setting `SubscribeFreePlan=false` keeps usage-based WAF pricing (approx. $9.00/month prorated hourly).
 
-`SubscribeFreePlan=false` keeps usage-based WAF pricing (about $9/month for four rules). The CloudFront flat-rate Free plan cannot be subscribed from an account on the AWS Free account plan.
+> **Console Check:** Switch your AWS Management Console region to **US East (N. Virginia) / Global (CloudFront)** and open **WAF & Shield → Web ACLs** to inspect the 4 rules and sample blocked requests later.
 
-#### 2. Attach WAF and route /api/* through CloudFront
+---
 
-Redeploy the media stack with the web ACL, the API domain, and the origin secret from step 5.4.1:
+### 2. Attach WAF & Origin Routing to CloudFront
+
+Redeploy `student-market-dev-media` passing `$webAcl`, `<ApiOriginDomain>` (from Step 5.4.2), and `$originSecret` (kept from Step 5.4.1):
 
 ```powershell
 $apiDomain = "<ApiOriginDomain>"
@@ -38,7 +42,11 @@ sam deploy --template-file .\.aws-sam\build-media-pipeline\template.yaml `
     WebAclArn=$webAcl ApiOriginDomain=$apiDomain OriginVerifySecret=$originSecret
 ```
 
-#### 3. Enforce origin verification on the API
+---
+
+### 3. Enforce `X-Origin-Verify` on the Backend API
+
+Redeploy `student-market-dev` with `EnforceOriginVerify=true`. Requests to `/api/*` without the exact header now return HTTP `403` (`ORIGIN_NOT_ALLOWED`), while `/health` remains accessible for health checks:
 
 ```powershell
 sam deploy --template-file .\.aws-sam\build-api\template.yaml `
@@ -49,14 +57,23 @@ sam deploy --template-file .\.aws-sam\build-api\template.yaml `
     "FrontendOrigins=http://localhost:3000"
 ```
 
-#### 4. Test
+---
+
+### 4. Verify WAF & Origin Isolation
 
 ```powershell
 $cdn = "<CloudFrontBaseUrl>"; $api = "<ApiBaseUrl>"
 
-curl.exe -s -o NUL -w "%{http_code}`n" "$cdn/api/Items/search"          # 200 through CloudFront
-curl.exe -s -o NUL -w "%{http_code}`n" "$api/api/Items/search"          # 403 ORIGIN_NOT_ALLOWED
-curl.exe -s -o NUL -w "%{http_code}`n" "$cdn/api/Items/search?q=%3Cscript%3Ealert(1)%3C%2Fscript%3E"   # XSS payload blocked by WAF (403)
+# Expect 200 — traffic enters cleanly via CloudFront + WAF
+curl.exe -s -o NUL -w "%{http_code}`n" "$cdn/api/Items/search"
+
+# Expect 403 {"code":"ORIGIN_NOT_ALLOWED"} — direct API Gateway bypass blocked
+curl.exe -s "$api/api/Items/search"
+
+# Expect 403 — XSS payload blocked by AWS WAF CommonRuleSet at the edge
+curl.exe -s -o NUL -w "%{http_code}`n" "$cdn/api/Items/search?q=%3Cscript%3Ealert(1)%3C%2Fscript%3E"
 ```
 
-Finally point the frontend to CloudFront (`NEXT_PUBLIC_API_URL=<CloudFrontBaseUrl>/api`) and, once the real HTTPS frontend domain is available, redeploy **both** stacks with `FrontendOrigins=<that domain>`.
+Finally, update `NEXT_PUBLIC_API_URL=<CloudFrontBaseUrl>/api` for the frontend, and once your Vercel HTTPS domain is active (Step 5.7), redeploy **both** `student-market-dev-media` and `student-market-dev` with `FrontendOrigins=<your-vercel-url>`.
+
+<!-- Placeholder: insert screenshots of AWS WAF Web ACL (us-east-1), CloudFront Origins/Behaviors, and 403 block verification from static/images/5-Workshop/5.5-Edge-security/ -->

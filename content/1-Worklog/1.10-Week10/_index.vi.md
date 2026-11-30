@@ -6,29 +6,40 @@ chapter: false
 pre: " <b> 1.10. </b> "
 ---
 
-# Tuần 10 — AWS IoT Core, MQTT và Data Pipeline
+# AWS IoT Core, MQTT, and Data Pipelines
 
 **Thời gian:** 11/11/2026 – 17/11/2026
 
-## Mục tiêu tuần
+## Mục tiêu tuần 10
 
-Hiểu cách telemetry đi từ thiết bị vào các dịch vụ lưu trữ và xử lý trên AWS.
+- Hiểu telemetry di chuyển từ thiết bị vào các dịch vụ lưu trữ và xử lý của AWS như thế nào.
+- Đăng ký danh tính thiết bị bằng certificate và policy, đồng thời giới hạn quyền truy cập theo topic.
+- Lưu telemetry thô trong S3 theo cách sau này có thể catalogue và truy vấn được.
 
-## Nội dung học tập
+## Các nhiệm vụ trong tuần
 
-| Buổi | Ngày | Nội dung |
-|---:|---|---|
-| 1 | Thứ Tư, 11/11/2026 | IoT concepts, MQTT, broker, publish/subscribe, topic và QoS. |
-| 2 | Thứ Năm, 12/11/2026 | AWS IoT Thing, X.509 certificate, IoT policy, client ID và topic authorization. |
-| 3 | Thứ Sáu, 13/11/2026 | IoT Rule, rule action, IAM role và luồng telemetry vào S3 hoặc Lambda. |
-| 4 | Thứ Hai, 16/11/2026 | S3 raw data, object key design, retry/idempotency và small-files problem. |
-| 5 | Thứ Ba, 17/11/2026 | Glue Data Catalog, crawler, ETL và sự khác biệt với S3 storage. |
+| Thứ | Nhiệm vụ | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
+| --- | --- | --- | --- | --- |
+| 2 | - Học về khái niệm IoT: MQTT, broker, publish/subscribe, topic và QoS | 11/11/2026 | 11/11/2026 | https://000054.awsfcaj.com/2-messaging-options/8-mqtt-pub-sub/, https://000035.awsfcaj.com/1-introduce/ |
+| 3 | - Học về AWS IoT Things, X.509 certificate, IoT policy, client ID và phân quyền theo topic | 12/11/2026 | 12/11/2026 | https://000054.awsfcaj.com/2-messaging-options/8-mqtt-pub-sub/, https://000070.awsfcaj.com/1-prepare/ |
+| 4 | - Học về IoT Rule, rule action, IAM role và luồng telemetry vào S3 hoặc Lambda | 13/11/2026 | 13/11/2026 | https://000035.awsfcaj.com/3-ingestandstore/3.2-createdeliverystream/, https://000022.awsfcaj.com/5-createlambdafunction/ |
+| 5 | - Học về dữ liệu thô trong S3, thiết kế object key, retry và idempotency, và vấn đề nhiều file nhỏ | 16/11/2026 | 16/11/2026 | https://000035.awsfcaj.com/3-ingestandstore/, https://000070.awsfcaj.com/2-datapre/2.2-profiling/ |
+| 6 | - Học về Glue Data Catalog, crawler, ETL và Glue khác S3 storage như thế nào | 17/11/2026 | 17/11/2026 | https://000035.awsfcaj.com/4-createdatacatalog/, https://000040.awsfcaj.com/3-costandusageanalysis/ |
 
-## Setup cần biết
+Tuần này tập trung vào lý thuyết. Các liên kết tài liệu tham khảo trỏ tới phần giải thích khái niệm của từng lab FCJ; các bước thực hành được đọc để hiểu quy trình thay vì thực thi.
 
-Đọc quy trình đăng ký Thing, certificate, policy và dùng MQTT test client. Không tạo certificate hoặc thiết bị thật trong phần bắt buộc.
+## Kết quả đạt được trong tuần 10
 
-## Mô hình tham khảo
+- Vẽ được luồng `Device → IoT Core → Rule → S3` và luồng `Device → IoT Core → Rule → Lambda → DynamoDB`.
+- Giải thích được IoT policy dùng để làm gì và khác IAM policy như thế nào.
+- Giải thích vì sao quyền publish và subscribe nên được giới hạn theo topic, và một policy không giới hạn để lộ những gì.
+- Thiết kế được cách đặt tên topic và một payload JSON cho trạm thời tiết, kèm giải thích lý do chọn.
+- Giải thích được vai trò của IAM role mà rule dùng để ghi vào S3 hoặc gọi Lambda.
+- Mô tả được cách object key của S3 quyết định việc dữ liệu thô được phân vùng ra sao, và vì sao bài toán file nhỏ xuất hiện khi tần suất event cao.
+- Giải thích được Glue crawler làm gì: nó lưu metadata trong Data Catalog, không phải dữ liệu.
+
+
+## Mô hình tham chiếu
 
 ```text
 weather/station-01/telemetry
@@ -41,23 +52,22 @@ weather/station-01/telemetry
 }
 ```
 
-## Kết quả đạt được
-
-- Vẽ luồng `Device → IoT Core → Rule → S3`.
-- Vẽ luồng `Device → IoT Core → Rule → Lambda → DynamoDB`.
-- Giải thích vai trò của IoT policy, IAM role và Glue crawler.
-- Thiết kế topic và JSON payload cho trạm thời tiết.
-
 ## Câu hỏi tự kiểm tra
 
 - IoT policy khác IAM policy như thế nào?
-- Vì sao phải giới hạn quyền publish/subscribe theo topic?
-- Glue crawler lưu dữ liệu hay metadata?
+- Vì sao quyền publish/subscribe nên được giới hạn theo topic?
+- Glue crawler lưu dữ liệu hay lưu metadata?
+- Object key của S3 ảnh hưởng thế nào đến cách telemetry thô được phân vùng?
 
 ## Nguồn học
 
-- [AWS IoT Core Overview](https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html)
-- [IoT Core Getting Started](https://docs.aws.amazon.com/iot/latest/developerguide/iot-gs.html)
-- [AWS IoT Rules](https://docs.aws.amazon.com/iot/latest/developerguide/iot-rules.html)
-- [AWS Glue Overview](https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html)
-- [Glue Crawlers](https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html)
+- [Lab 35 - Data Lake Fundamentals on AWS](https://000035.awsfcaj.com/1-introduce/)
+- [Lab 35 - Create Data Catalog](https://000035.awsfcaj.com/4-createdatacatalog/)
+- [Lab 40 - Cost Data Analysis with Glue and Athena](https://000040.awsfcaj.com/3-costandusageanalysis/)
+- [Lab 54 - MQTT Publish and Subscribe](https://000054.awsfcaj.com/2-messaging-options/8-mqtt-pub-sub/)
+- [Lab 70 - Building a Data Lake with Your Own Data](https://000070.awsfcaj.com/2-datapre/)
+- [Lab 72 - Data Analytics Services Overview](https://000072.awsfcaj.com/1-introduce/)
+- [Lab 105 - Data Engineering Immersion Day](https://000105.awsfcaj.com/4-transformingdatawithglue/)
+
+Các lab trên là tài liệu chính thức của FCJ; phần lý thuyết được ưu tiên đọc trước khi thực hành.
+

@@ -1,16 +1,18 @@
 ---
-title : "Bảo mật ở edge với AWS WAF"
-date : 2024-01-01
-weight : 5
-chapter : false
-pre : " <b> 5.5. </b> "
+title: "Bảo mật Edge với AWS WAF"
+date: 2026-11-30
+weight: 5
+chapter: false
+pre: " <b> 5.5. </b> "
 ---
 
-Đến giờ API vẫn được gọi thẳng vào API Gateway. Ở bước này CloudFront trở thành cổng công khai duy nhất: AWS WAF lọc request, CloudFront chuyển `/api/*` tới API Gateway kèm header bí mật `X-Origin-Verify`, và API từ chối mọi request không có header này.
+Đến Mục 5.4, người dùng vẫn có thể gọi thẳng URL của API Gateway. Ở bước này, **Amazon CloudFront** trở thành cổng công khai duy nhất: **AWS WAF** lọc request ở tầng edge, CloudFront chuyển `/api/*` vào API Gateway kèm header bí mật `X-Origin-Verify`, và `OriginVerifyMiddleware` (`StudentFleaMarket.API/Middleware/OriginVerifyMiddleware.cs`) so sánh bằng thuật toán thời gian hằng (`CryptographicOperations.FixedTimeEquals`) để chặn mọi lượt gọi trực tiếp không qua CloudFront.
 
-#### 1. Tạo web ACL WAF (us-east-1)
+---
 
-Web ACL của WAF dành cho CloudFront bắt buộc phải tạo ở **us-east-1**.
+### 1. Tạo AWS WAF Web ACL (`us-east-1`)
+
+AWS WAF gắn vào CloudFront (`scope: CLOUDFRONT`) **bắt buộc** phải triển khai tại region **`us-east-1`**:
 
 ```powershell
 aws cloudformation deploy --template-file .\aws\iac\edge-waf.yaml `
@@ -21,13 +23,15 @@ $webAcl = (aws cloudformation describe-stacks --stack-name student-market-dev-ed
   --query "Stacks[0].Outputs[?OutputKey=='WebAclArn'].OutputValue" --output text)
 ```
 
-Web ACL gồm bốn rule: giới hạn 500 request `/api` mỗi 5 phút cho mỗi IP, danh sách IP xấu (Amazon IP reputation), common rule set và known bad inputs.
+Web ACL gồm **4 bộ quy tắc**: giới hạn tần suất theo IP (500 request / 5 phút cho `/api/*`), Amazon IP Reputation List, Common Rule Set và Known Bad Inputs. Tham số `SubscribeFreePlan=false` giữ cơ chế tính phí theo nhu cầu (khoảng $9,00/tháng, tính theo giờ sử dụng).
 
-`SubscribeFreePlan=false` dùng WAF trả theo mức sử dụng (khoảng $9/tháng cho bốn rule). Tài khoản đang ở gói AWS Free không đăng ký được gói CloudFront Free.
+> **Kiểm tra trên Console:** Chuyển vùng trên AWS Console sang **US East (N. Virginia) / Global (CloudFront)** rồi mở **WAF & Shield → Web ACLs** để xem 4 rule và thống kê các request bị chặn.
 
-#### 2. Gắn WAF và chuyển /api/* qua CloudFront
+---
 
-Deploy lại stack ảnh với web ACL, domain của API và secret origin ở bước 5.4.1:
+### 2. Gắn WAF & Định tuyến `/api/*` qua CloudFront
+
+Deploy lại `student-market-dev-media` kèm `$webAcl`, `<ApiOriginDomain>` (lấy ở Mục 5.4.2) và `$originSecret` (đã giữ từ Mục 5.4.1):
 
 ```powershell
 $apiDomain = "<ApiOriginDomain>"
@@ -38,7 +42,11 @@ sam deploy --template-file .\.aws-sam\build-media-pipeline\template.yaml `
     WebAclArn=$webAcl ApiOriginDomain=$apiDomain OriginVerifySecret=$originSecret
 ```
 
-#### 3. Bắt buộc xác minh origin ở API
+---
+
+### 3. Bật kiểm tra `X-Origin-Verify` trên Backend API
+
+Deploy lại `student-market-dev` với `EnforceOriginVerify=true`. Mọi request vào `/api/*` không có header hợp lệ sẽ nhận HTTP `403` (`ORIGIN_NOT_ALLOWED`), riêng `/health` vẫn mở để phục vụ kiểm tra trạng thái:
 
 ```powershell
 sam deploy --template-file .\.aws-sam\build-api\template.yaml `
@@ -49,14 +57,23 @@ sam deploy --template-file .\.aws-sam\build-api\template.yaml `
     "FrontendOrigins=http://localhost:3000"
 ```
 
-#### 4. Kiểm tra
+---
+
+### 4. Kiểm chứng WAF & Khả năng chặn gọi tắt Origin
 
 ```powershell
 $cdn = "<CloudFrontBaseUrl>"; $api = "<ApiBaseUrl>"
 
-curl.exe -s -o NUL -w "%{http_code}`n" "$cdn/api/Items/search"          # 200 qua CloudFront
-curl.exe -s -o NUL -w "%{http_code}`n" "$api/api/Items/search"          # 403 ORIGIN_NOT_ALLOWED
-curl.exe -s -o NUL -w "%{http_code}`n" "$cdn/api/Items/search?q=%3Cscript%3Ealert(1)%3C%2Fscript%3E"   # payload XSS bị WAF chặn (403)
+# Kỳ vọng 200 — đi đúng qua CloudFront + WAF
+curl.exe -s -o NUL -w "%{http_code}`n" "$cdn/api/Items/search"
+
+# Kỳ vọng 403 {"code":"ORIGIN_NOT_ALLOWED"} — bị chặn khi gọi thẳng API Gateway
+curl.exe -s "$api/api/Items/search"
+
+# Kỳ vọng 403 — payload XSS bị AWS WAF chặn ngay tại edge
+curl.exe -s -o NUL -w "%{http_code}`n" "$cdn/api/Items/search?q=%3Cscript%3Ealert(1)%3C%2Fscript%3E"
 ```
 
-Cuối cùng trỏ frontend sang CloudFront (`NEXT_PUBLIC_API_URL=<CloudFrontBaseUrl>/api`) và, khi đã có domain HTTPS thật của frontend, deploy lại **cả hai** stack với `FrontendOrigins=<domain đó>`.
+Cuối cùng, trỏ frontend sang CloudFront (`NEXT_PUBLIC_API_URL=<CloudFrontBaseUrl>/api`), và khi có domain HTTPS chính thức trên Vercel (Mục 5.7), deploy lại **cả hai** stack với `FrontendOrigins=<domain-vercel>`.
+
+<!-- Placeholder: chèn ảnh chụp AWS WAF Web ACL (us-east-1), CloudFront Behaviors và kết quả chặn 403 tại static/images/5-Workshop/5.5-Edge-security/ -->

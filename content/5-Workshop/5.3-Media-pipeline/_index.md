@@ -1,23 +1,22 @@
 ---
-title : "Media pipeline: S3, Lambda, and CloudFront"
-date : 2024-01-01
-weight : 3
-chapter : false
-pre : " <b> 5.3. </b> "
+title: "Media Pipeline & Storage"
+date: 2026-11-30
+weight: 3
+chapter: false
+pre: " <b> 5.3. </b> "
 ---
 
-The media stack is deployed first because the API stack imports its outputs (bucket name, CloudFront URL, SNS topic).
+The **Media Stack** (`student-market-dev-media`) is deployed first because the API stack imports its CloudFormation exports (`MediaBucketName`, `CloudFrontUrl`, `AlertTopicArn`).
 
-#### How the pipeline works
+### How the Media Pipeline Works
 
-1. The API checks the seller and returns a short-lived **presigned POST** for a fixed key under `raw/`.
-2. The browser uploads the file directly to S3 — the image never passes through the API.
-3. `s3:ObjectCreated` under `raw/` invokes the **ImageProcessor** Lambda.
-4. ImageProcessor writes `large.webp` (1600px) and `thumbnail.webp` (480px) under `processed/`.
-5. CloudFront reads **only** `processed/*` through Origin Access Control; `raw/` stays private and expires after 7 days.
-6. After two failed retries, the event is sent to an encrypted **SQS** failure queue.
+1. **Presigned Policy Generation:** The API verifies the authenticated seller, MIME type (`JPEG`/`PNG`/`WebP`), image count (max 8 per listing), and max size (10 MB), then issues a 10-minute **presigned S3 POST policy** locked to `raw/users/{userId}/items/{itemId}/{uploadId}.{ext}`.
+2. **Direct Browser Upload:** The client POSTs directly to the private Amazon S3 bucket — binary image bytes never pass through API Gateway or Lambda API.
+3. **Event-Driven Conversion:** `s3:ObjectCreated` under `raw/` invokes **`StudentFleaMarket.ImageProcessor` Lambda** (using Magick.NET), producing `large.webp` (1600px max width) and `thumbnail.webp` (480px max width, WebP quality 82) under `processed/`.
+4. **Scoped Edge Delivery & Lifecycle:** **Amazon CloudFront** reads *only* `processed/*` through **Origin Access Control (OAC)** (`PriceClass_200`), while `raw/` stays strictly private and auto-expires after 7 days (`RawRetentionDays=7`).
+5. **Failure Isolation:** After two failed retries (for example, corrupt or oversized uploads exceeding 10 MB / 40M pixels), the event routes to an encrypted **Amazon SQS** failure queue and triggers a CloudWatch Alarm → SNS email.
 
-#### Contents
+### Steps in This Module
 
 1. [Deploy the media stack](5.3.1-deploy-media-stack/)
 2. [Test the image pipeline](5.3.2-test-pipeline/)

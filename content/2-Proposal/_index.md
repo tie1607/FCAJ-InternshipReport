@@ -1,214 +1,236 @@
 ---
 title: "Proposal"
-date: 2024-01-01
+date: 2026-11-30
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
 ---
 
 # Student Flea Market
+## A Cloud-Native Secondhand Marketplace Platform for University Students
 
-## A Cloud-Native Secondhand Marketplace for Students
+This proposal presents the architecture, end-to-end workflows, cost governance, and implementation plan for **Student Flea Market**, spanning two repositories under the `AWS-Final-Project-Season-4` GitHub organization: **`student-flea-market-be`** (ASP.NET Core 8 Clean Architecture Web API and Lambda image processor) and **`student-flea-market-fe`** (Next.js 16 static-exported frontend). Core AWS services run in **Asia Pacific (Singapore - `ap-southeast-1`)**, with the CloudFront-scoped AWS WAF Web ACL deployed in **US East (N. Virginia - `us-east-1`)**. *(Last updated: 30/11/2026)*
+
+---
 
 ### 1. Executive Summary
 
-Student Flea Market (Student Market) is an online marketplace where university students can buy, sell, or exchange textbooks, study materials, electronic devices, dormitory supplies, and other pre-owned items. The project addresses a common problem: listings are often scattered across social networks and chat groups, making them difficult to search, compare, manage, and verify.
+**Student Flea Market** is a dedicated C2C marketplace built for university students to register and verify student accounts, list and search secondhand items, negotiate with sellers, complete direct purchases or barter exchanges with price-difference compensation, track transaction states, leave ratings, and report abuse. The system enforces four operational roles: **User**, **Moderator**, **Admin**, plus service-account API key access (`ServiceAccount`) for AI moderation workflows.
 
-The solution combines a responsive Next.js frontend hosted on Vercel, an ASP.NET Core 8 backend running on AWS Lambda, and PostgreSQL on Supabase. The backend provides protected REST APIs, enforces business rules, and issues short-lived presigned requests that allow browsers to upload images directly to Amazon S3. An event-driven Lambda function converts uploaded images into optimized WebP variants, which are delivered through Amazon CloudFront. CloudFront, protected by AWS WAF, is also the single public entry point for the API, while secrets are stored in AWS Systems Manager Parameter Store.
+The architecture adopts a **Cloud-Native Serverless** design to stay comfortably within AWS Free Tier and **$170 in promotional credits** (6-month validity), eliminating 24/7 hourly compute costs when idle while preserving edge security, structured observability, audit trails, and repeatable Infrastructure as Code (AWS SAM / CloudFormation) with GitHub Actions OIDC deployments.
 
-The platform covers registration and login (email/password with OTP verification and Google sign-in), category browsing, search and filtering, seller-owned listings, secure image processing, favorites, exchange requests, transactions, reviews, reports, moderation, and chat. Chat works over REST on Lambda; realtime chat via SignalR runs on an optional ECS Fargate stack that is enabled only for demos.
+---
 
 ### 2. Problem Statement
 
-#### Current Problem
+#### Current Challenges
+Students typically buy and sell textbooks, electronics, and dorm items through social media feeds, Facebook/Zalo groups, or personal referrals, which creates clear friction:
+- Listings get buried rapidly by newer posts, lacking structured filters by category, price, condition, and campus area, as well as consistent Vietnamese accent-insensitive search.
+- Descriptions, condition grades, pricing, and meetup locations are unstandardized, making it difficult for buyers to compare items or check real-time availability.
+- Verifying a seller's student status is hard, with no dedicated reputation system or abuse-reporting workflow.
+- Price negotiation, bank transfers, and order status tracking are scattered across chat apps without a unified transaction log.
+- Peer-to-peer bartering with cash top-up—a common student use case—is unsupported.
+- Groups lack structured moderation queues to block spam, prohibited items, and fake accounts.
 
-Students commonly use social networks, messaging groups, or personal contacts to exchange pre-owned items. This approach has several limitations:
-
-- Posts quickly become buried and cannot be filtered through a consistent structure.
-- Descriptions, item condition, prices, and contact details do not follow a common standard.
-- Buyers find it difficult to compare products or determine whether an item is still available.
-- Sellers do not have a dedicated workflow for managing listings and images.
-- Identity verification, ownership control, moderation, and reporting are limited.
-- Uploading large images through a traditional API increases application server load and bandwidth usage.
+#### Project Constraints
+As a student capstone deployed on an AWS Free Tier account with **$170 credit** valid for 6 months, the architecture prioritizes usage-based managed services and avoids hourly-billed infrastructure running 24/7 (such as NAT Gateways, Amazon RDS, or always-on EC2 instances).
 
 #### Proposed Solution
+- **Static Web Frontend (Vercel Hobby - `$0`):** Next.js 16 compiled via static export, supporting Vietnamese and English localization with automatic Git deployments.
+- **Serverless API Backend (AWS Lambda + API Gateway HTTP API):** ASP.NET Core 8 on AWS Lambda backed by **Supabase PostgreSQL (Free, Singapore)** over the transaction pooler.
+- **Event-Driven Media Pipeline (Amazon S3 + Lambda `ImageProcessor` + CloudFront OAC):** Browsers upload directly to S3 (`raw/`) using presigned POST policies; `ObjectCreated` events trigger Lambda (`Magick.NET`) to generate `480px` and `1600px` WebP derivatives in `processed/`, served globally via CloudFront OAC.
+- **Edge Protection (CloudFront + AWS WAF + `X-Origin-Verify`):** CloudFront serves as the sole public entry point to the API and realtime hub, guarded at the edge by AWS WAF rate limits and managed rule groups.
+- **Flexible Chat:** REST-based messaging on Lambda by default, plus an optional `realtime` stack (**SignalR on ECS Fargate ARM64 + ALB**) toggled on specifically for live demos and grading.
 
-Student Flea Market provides a centralized platform where students can register, sign in, browse and filter products, manage listings, upload images securely, save favorites, send exchange requests, track transactions, chat with sellers, leave reviews, and report violations.
+##### Feature Matrix Across Repositories
 
-The platform follows a cloud-native, cost-aware design. Request-driven components use managed, consumption-based AWS services (Lambda, API Gateway, S3, CloudFront), while PostgreSQL provides transactional consistency for users, products, exchanges, transactions, conversations, reviews, and reports. Components that would consume most of the AWS credit (frontend hosting and the relational database) are placed on free tiers of Vercel and Supabase.
+| Area | Features | Backend | Frontend |
+| --- | --- | --- | --- |
+| Account & Auth | Email OTP registration, JWT + refresh token rotation, Google sign-in, password recovery, student profile (university, student ID, dorm, avatar) | `AuthController`, `ProfileController` | `login`, `register`, `forgot-password`, `profile` |
+| Seller Verification | Submit seller verification requests for Admin/Moderator approval or rejection | `SellerController`, `AdminSellerController` | `profile`, `admin/users` |
+| Listings | Create, edit, remove listings; price, condition, barter flag, meetup spot; up to 8 images/listing; pre-publish moderation | `ItemsController`, `ItemsForSaleController` | Home page, `items/[id]` |
+| Search | Accent-insensitive search; filter by category, price range, condition, status; pagination & indexing | `ItemService` | Home page |
+| Favorites & Cart | Cross-device favorites sync; automatically purges sold items from carts | `FavoritesController` | `Cart` |
+| Transactions | Direct purchase or barter with top-up; COD or VietQR with receipt upload; two-sided confirmation; bidirectional refund lock; auto-complete background worker | `TransactionsController`, `ExchangeRequestsController`, `TransactionAutoCompleteWorker` | `Transactions` |
+| Chat | 1-on-1 chat; reply, edit, unsend, pin messages; reactions, emoji, reporting; order-event cards and compact chat widget | `ChatController`, `ChatHub` | `Chat` |
+| Trust & Moderation | 1-5 star post-transaction reviews, violation reports, live support chat | `ReviewsController`, `ReportsController`, `SupportController` | `Items`, `Chat` |
+| Administration | Listing approval, report resolution, account bans/unbans, category & moderator management, AI service API keys | `Admin*Controller`, `ModeratorController`, `ServiceAccountsController` | `admin`, `admin/listings`, `admin/reports`, `admin/users`, `admin/settings` |
 
-#### Benefits
+#### Benefits & Return on Investment
+- Replaces fragmented social-media trading with a moderated marketplace featuring structured search, escrow-like confirmation flows, and barter support.
+- Keeps baseline AWS spend around **$9.50/month** (approx. $0.30/day WAF-only) by avoiding NAT Gateways (approx. $32/mo) and always-on RDS (approx. $20-28/mo), and running the optional realtime stack only for demos (**approx. $1.26/day** vs **approx. $38.40/mo** 24/7).
+- Total semester cloud spend remains well inside the **$170 credit** allocation with zero unexpected credit-card charges.
 
-- **Students:** find suitable products and save money more quickly within a familiar community.
-- **Sellers:** use a clear workflow for publishing listings and managing images.
-- **Campus community:** encourage the reuse of textbooks and equipment while reducing waste.
-- **Administrators:** moderate listings, manage users, categories, and moderators, and handle reports.
-- **Development team:** work with a modular system that can be tested using PostgreSQL and LocalStack before deployment to AWS.
+---
 
-### 3. Project Scope
+### 3. Solution Architecture
 
-#### Core Scope
+![Student Flea Market Solution Architecture](/images/2-Proposal/architecture.png)
 
-1. Account registration, email OTP verification, JWT login with refresh tokens, Google sign-in, and password reset.
-2. Product categories and paginated listings.
-3. Search and filtering by category.
-4. Create, view, update, and delete listings, with ownership checks so that only the seller can modify a listing.
-5. Direct image uploads using presigned S3 POST requests and automatic conversion to optimized WebP variants.
-6. Favorites, exchange requests, transactions (with payment confirmation), reviews, and violation reports.
-7. Buyer–seller chat over REST, with optional realtime delivery through SignalR.
-8. Administrative interface: moderation, users, sellers, categories, and moderators.
-9. Health checks, structured logging, validation, and consistent error responses.
-10. A responsive interface supporting Vietnamese and English, plus policy pages.
+#### System Architecture Flow
 
-#### Extended Scope
+```text
+Browser ──HTTPS──▶ Vercel (Next.js static site)
+   │
+   ├──HTTPS──▶ CloudFront ◀── AWS WAF (us-east-1)
+   │             ├── /api/*  ──(X-Origin-Verify)──▶ API Gateway HTTP API ──▶ Lambda API (.NET 8) ──▶ Supabase PostgreSQL
+   │             ├── /hubs/* ──(X-Origin-Verify)──▶ ALB ──▶ ECS Fargate (SignalR, optional) ──┘
+   │             └── images  ──(OAC, processed/* only)──▶ S3 media bucket
+   └──presigned POST──▶ S3 raw/ ──ObjectCreated──▶ Lambda ImageProcessor ──▶ S3 processed/
+                                                        └── on failure ──▶ SQS
+Lambda API, Fargate ──▶ SSM Parameter Store (KMS)      CloudWatch alarm ──▶ SNS (email)
+```
 
-Online payment gateways, product recommendations, analytics, and migrating the database to Amazon RDS (if the course requires everything to run on AWS) are left for later phases.
+#### Technology & AWS Services Stack
 
-### 4. Solution Architecture
+| Component | Technology / Service | Responsibility |
+| --- | --- | --- |
+| Web UI | Next.js 16, React 19, TypeScript | Responsive marketplace UI with English & Vietnamese support |
+| UI & State | Tailwind CSS 4, shadcn/ui, TanStack Query, Zustand, React Hook Form, Zod | Component design, server/client state sync, and schema validation |
+| Frontend Hosting | Vercel (Hobby) | Static asset hosting, managed HTTPS, and Git auto-deploys |
+| Edge & CDN | Amazon CloudFront + OAC | Image delivery from private S3 and routing for `/api/*` & `/hubs/*` |
+| Web Security | AWS WAF | Per-IP rate limiting (`500 req / 5 min / IP`) plus IP reputation, common, and known-bad-inputs rule sets |
+| Public API | Amazon API Gateway HTTP API | Managed HTTPS endpoint, routing, CORS, and throttling (`20 req/s`, burst `50`) |
+| Backend Compute | ASP.NET Core 8 on AWS Lambda | JWT authentication, validation, marketplace business logic, ownership checks, and presigned POST signing |
+| Relational Database | Supabase PostgreSQL (Free, Singapore), EF Core 8, Npgsql | Users, listings, transactions, messages, reviews, and abuse reports |
+| Media Storage & Processing | Amazon S3 + Lambda (`Magick.NET`) | Private bucket (`raw/` & `processed/` WebP `480px` & `1600px`) with versioning and encryption |
+| Secrets Management | AWS SSM Parameter Store + AWS KMS | Stores DB connection strings, JWT keys, SMTP password, and `X-Origin-Verify` secret |
+| Failures & Monitoring | Amazon SQS, Amazon SNS, Amazon CloudWatch | Image-processing DLQ, structured logs, metrics, and email alarms |
+| Audit & Least Privilege | AWS CloudTrail, IAM, IAM Access Analyzer | API audit trail and IAM policy boundary checks |
+| Realtime Chat *(Optional)* | Amazon ECS Fargate (ARM64), ALB | Hosts SignalR `ChatHub` during demos |
+| Container Build *(Optional)* | AWS CodeBuild, Amazon ECR | Builds Linux ARM64 API images on AWS |
+| CI/CD & IaC | GitHub Actions + OIDC, AWS SAM & CloudFormation | Automated testing, builds, and repeatable stack provisioning |
 
-![Student Market AWS architecture](/images/2-Proposal/architecture.png)
+#### CloudFormation / SAM Stacks
 
-Account-level services: AWS CloudTrail (management events in all Regions), IAM Access Analyzer, AWS Budgets, and Cost Explorer. All AWS resources are defined with AWS SAM/CloudFormation in the `ap-southeast-1` Region, except the WAF web ACL, which must be created in `us-east-1`.
+| Stack | Template | Region | Key Resources |
+| --- | --- | --- | --- |
+| `student-market-dev-media` | `media-pipeline.yaml` | `ap-southeast-1` | S3, Lambda ImageProcessor, SQS, CloudFront + OAC, Alarms, SNS |
+| `student-market-dev` | `api.yaml` | `ap-southeast-1` | Lambda API (`1,024 MB`, `30s`), HTTP API, Log Group, Alarm |
+| `student-market-dev-edge` | `edge-waf.yaml` | `us-east-1` | AWS WAF Web ACL (`scope CLOUDFRONT`) |
+| `student-market-dev-realtime` *(optional)* | `realtime.yaml` | `ap-southeast-1` | ALB, ECS Fargate `0.25 vCPU / 0.5 GB` |
+| `student-market-dev-build` *(optional)* | `build.yaml` | `ap-southeast-1` | ECR, ARM CodeBuild project |
+| `student-market-dev-github-deploy` | `github-deploy.yaml` | `ap-southeast-1` | GitHub OIDC IAM Role, deployment artifact bucket |
 
-#### API Request Flow
+#### Security Design
+- Dedicated least-privilege IAM role per Lambda function; GitHub Actions uses **OIDC** temporary tokens with zero long-lived AWS access keys stored in GitHub.
+- JWT-protected user endpoints extract the caller's user ID strictly from verified token claims to enforce resource ownership and moderation privileges.
+- Direct API Gateway requests lacking the secret `X-Origin-Verify` header injected by CloudFront are rejected, preventing WAF bypass.
+- Private S3 media bucket enforces encryption, Block Public Access, and disabled ACLs; CloudFront OAC grants read access exclusively to `processed/*`.
+- Presigned S3 POST policies expire in `10 minutes` and restrict exact object keys, MIME types (`JPEG`/`PNG`/`WebP`), and max size (`10 MB`; `5 MB` for avatars).
+- Secrets live in SSM Parameter Store as `SecureString`, and CORS restricts requests solely to the authorized frontend origin.
 
-1. The user opens the static Next.js application hosted on Vercel.
-2. The frontend calls the API through CloudFront (`/api/*`), where AWS WAF applies rate limiting and managed rules.
-3. CloudFront forwards the request to API Gateway with a secret `X-Origin-Verify` header; requests that call API Gateway directly are rejected with 403.
-4. API Gateway invokes the ASP.NET Core API as an on-demand Lambda function.
-5. At cold start the API loads its secrets from SSM Parameter Store; it then validates the request, verifies the JWT, checks ownership, and reads or writes PostgreSQL through Entity Framework Core and the Supabase transaction pooler.
-6. Logs and operational metrics are sent to CloudWatch; alarms notify the team by email through SNS.
+---
 
-HTTP API is suitable because the application needs REST/JSON routing and JWT-bearing requests but not usage plans, API keys, or response transformation. On-demand Lambda fits irregular early-stage traffic and does not require an application server to run when there are no requests. Because API Gateway with Lambda cannot keep long-lived WebSocket connections, realtime SignalR chat runs on a separate, optional ECS Fargate task behind an Application Load Balancer that only accepts traffic from CloudFront.
+### 4. Technical Implementation
 
-#### Image Upload and Processing Flow
+#### End-to-End User Flow
+1. Students sign up, verify via email OTP, and log in using email/password or Google sign-in.
+2. Users wishing to sell submit a seller verification request reviewed by Admin/Moderator.
+3. Sellers publish listings (up to 8 photos), held in pending review until Moderator approval.
+4. Buyers browse with accent-insensitive search and filters, save favorites/cart items, and message sellers to negotiate.
+5. Buyers place direct orders or barter proposals with optional cash top-up; sellers accept or reject exchange requests.
+6. Parties settle via COD or VietQR (with receipt image) and confirm handover; a background worker auto-completes eligible orders.
+7. Both parties rate each other (1–5 stars) and can report policy violations to Moderators/Admins.
 
-1. An authenticated seller requests permission to upload an image for a listing.
-2. The API validates the seller, listing, MIME type, file size, and number of images.
-3. The API returns a short-lived presigned S3 POST policy with a fixed object key.
-4. The browser uploads the file directly to the **raw/** prefix of the private S3 bucket.
-5. The S3 ObjectCreated event invokes the image-processing Lambda function.
-6. Lambda generates **thumbnail.webp** (480px) and **large.webp** (1600px) under the **processed/** prefix.
-7. CloudFront reads only processed images through Origin Access Control and caches them near users.
-8. Failed events are sent to an encrypted SQS failure queue, and a CloudWatch alarm on queue depth notifies the team.
+#### API & Media Processing Flows
+- **API Flow:** Next.js static site on Vercel → CloudFront + AWS WAF → `X-Origin-Verify` forwarded to API Gateway HTTP API → on-demand ASP.NET Core 8 Lambda → cold start loads secrets from SSM Parameter Store → validates JWT and queries Supabase PostgreSQL via transaction pooler → emits logs/metrics to CloudWatch and alerts via SNS. When `realtime` is active, WebSockets connect via `/hubs/chat` through CloudFront and ALB to ECS Fargate, falling back transparently to REST when disabled.
+- **Image Pipeline:** Authenticated seller requests upload policy → API returns `10-minute` presigned S3 POST policy → browser uploads straight to S3 `raw/` (bypassing Lambda API) → S3 `ObjectCreated` invokes `ImageProcessor` Lambda to emit `thumbnail.webp` (`480px`) and `large.webp` (`1600px`) into `processed/` (errors routed to SQS) → frontend confirms listing metadata → CloudFront caches & serves WebP images via OAC.
 
-### 5. Technologies and AWS Services
+#### Development & Deployment Workflow
 
-| Component | Technology or service | Responsibility |
-|---|---|---|
-| Web interface | Next.js 16, React 19, TypeScript | Responsive marketplace interface |
-| UI and state | Tailwind CSS, shadcn/ui, TanStack Query, Zustand | UI, server state, and client state |
-| Frontend hosting | Vercel (Hobby) | Static hosting, HTTPS, and Git-based deployments |
-| Edge and CDN | Amazon CloudFront with OAC | Image delivery, `/api/*` and `/hubs/*` routing |
-| Web protection | AWS WAF | Per-IP rate limit on `/api`, IP reputation, common rule set, known bad inputs |
-| Public API | Amazon API Gateway HTTP API | HTTPS entry point, routing, CORS, and throttling |
-| Backend | ASP.NET Core 8 on AWS Lambda | Authentication, validation, marketplace logic, ownership, and presigning |
-| Relational data | Supabase PostgreSQL (Free, Singapore) | Users, products, transactions, messages, and reports |
-| Data access | Entity Framework Core and Npgsql | Migrations, constraints, and queries |
-| Media storage | Amazon S3 | Private, versioned, encrypted raw and processed images |
-| Media processing | AWS Lambda with Magick.NET | Image validation and WebP generation |
-| Secrets | AWS Systems Manager Parameter Store + AWS KMS | SecureString DB connection string, JWT key, SMTP password, origin-verify secret |
-| Failure handling | Amazon SQS | Destination for failed image-processing events |
-| Alerting | Amazon SNS | Email notifications from CloudWatch alarms |
-| Observability | Amazon CloudWatch | Logs, metrics, retention, and alarms |
-| Audit and access | AWS CloudTrail, IAM, IAM Access Analyzer | Audit trail, least-privilege roles, external-access findings |
-| Realtime chat (optional) | Amazon ECS Fargate, Application Load Balancer | SignalR hub `/hubs/chat` on one ARM64 task |
-| Container build (optional) | AWS CodeBuild, Amazon ECR | Build the `linux/arm64` API image on AWS and store it |
-| Infrastructure as Code | AWS SAM and CloudFormation | Repeatable stacks: media pipeline, API, edge WAF, realtime, build |
-| Cost control | AWS Budgets, Cost Explorer | Track spending against the available credit |
-| Local AWS emulation | LocalStack | Low-cost testing of S3 and the image pipeline |
+| Stage | Backend (`student-flea-market-be`) | Frontend (`student-flea-market-fe`) |
+| --- | --- | --- |
+| Local Dev | `dotnet run` with PostgreSQL & LocalStack (S3 + Lambda emulation) | `npm run dev` pointed at local API |
+| Source Control | Feature branches merged to `main` | Feature branches merged to `main` |
+| Test & Build | GitHub Actions runs `dotnet test` + `sam build` | Vercel runs `next build` (static export) |
+| Deploy | OIDC role runs `sam deploy` for the API stack + health check | Vercel auto-deploys to production domain |
+| Manual Steps | Apply EF Core migrations on Supabase before merge (`SkipDatabaseSeed=true`); update SSM params; deploy `media`, `edge`, `realtime` stacks via scripts | Redeploy upon `NEXT_PUBLIC_API_URL` updates |
 
-### 6. Data Design
+---
 
-The relational model includes ApplicationUser, Category, Item, ItemImage, Favorite, ExchangeRequest, Transaction, Payment, Conversation, Message, Review, Report, and VerificationCode. Indexes and constraints enforce uniqueness, non-negative prices, valid ratings, ownership relationships, and efficient queries. Images are stored in object storage; the database stores references instead of binary image data.
+### 5. Timeline & Milestones
 
-### 7. Security Design
+Aligned with the 12-week **First Cloud AI Journey (14/09/2026 – 14/12/2026)** internship:
 
-- Separate the deployment identity from Lambda runtime roles in accordance with least privilege; each Lambda has its own role.
-- Protect seller operations with JWTs; the backend obtains the user ID from the verified token.
-- Store secrets only in SSM Parameter Store as SecureString (KMS); never in source control, templates, or `appsettings`.
-- Expose the API only through CloudFront + WAF; the backend rejects `/api` calls without the correct `X-Origin-Verify` header.
-- Keep S3 buckets private, encrypted, protected by Block Public Access, and configured with ACLs disabled.
-- Restrict presigned uploads by expiration time, object key, content type, and file size.
-- Allow CloudFront OAC to read only processed images.
-- Allow the optional ALB to accept traffic only from the CloudFront prefix list with the origin-verify header.
-- Restrict CORS to the required HTTPS frontend origins.
-- Do not log passwords, tokens, secrets, or complete presigned URLs.
-- Use CloudWatch alarms with SNS email to monitor API errors, Lambda failures, throttling, duration, and the failure queue.
-- Record management events with CloudTrail and review findings from IAM Access Analyzer.
-- Enforce administrative permissions in the backend rather than relying only on the UI.
+- **Month 1 (Weeks 1–4 | 14/09 – 09/10/2026):** Core AWS foundations (IAM, VPC, EC2, ELB/ASG, Route 53, CloudFront, S3), requirements analysis for Student Flea Market, cost-aware serverless architecture design, and initial console prototyping.
+- **Month 2 (Weeks 5–8 | 12/10 – 06/11/2026):** Supabase PostgreSQL schema design, ASP.NET Core 8 Clean Architecture API + Next.js 16 frontend development, SAM/CloudFormation IaC stacks (`media`, `api`, `edge` WAF live from Nov 17), and GitHub Actions OIDC CI/CD.
+- **Month 3 (Weeks 9–12 | 09/11 – 14/12/2026):** CloudWatch/SNS/CloudTrail observability, optional `realtime` SignalR Fargate stack (tested from Nov 23), end-to-end integration testing, AWS Cost Explorer audit, technical documentation, and final capstone demonstration.
 
-### 8. Implementation Plan
+---
 
-| Phase | Weeks | Main activities | Deliverables |
-|---|---:|---|---|
-| Requirements and design | 1–3 | Define the scope, architecture, data model, and API contract | Requirements, diagrams, ERD, and API contract |
-| Backend foundation | 4–6 | Clean Architecture, EF Core, Identity/JWT, category and item CRUD | API, validation, tests, and Swagger |
-| Frontend and integration | 7–9 | Marketplace UI, authentication state, filtering, API client, and seller workflow | Responsive frontend integrated with the API |
-| Media and cloud deployment | 10–11 | Presigned uploads, LocalStack, image Lambda, SAM stacks, Lambda API, Vercel, Supabase, IAM review | Deployed media pipeline and API |
-| Security, realtime, and handover | 12 | WAF, SSM secrets, CloudTrail, optional Fargate chat, end-to-end checks, documentation | Test report, runbook, deployment guide, and demo |
+### 6. Budget Estimation & Cost Controls
 
-### 9. Budget Estimation
+All prices are USD on-demand rates in **Asia Pacific (Singapore)** (CloudFront WAF uses global pricing) and cross-checked against actual **AWS Cost Explorer** usage in November 2026.
 
-The project is a course project funded by **$170 of AWS credit** on the AWS Free account plan; an AWS Budget of $10/month tracks spending. Moving frontend hosting to Vercel and PostgreSQL to Supabase removes the largest fixed costs (Amplify and RDS).
+#### Demo-Scale Usage Assumptions (Monthly)
+- Active users: approx. 200 students · API requests: approx. 10,000–50,000 · Uploaded images: approx. 2,000 images (raw + 2 WebP outputs, approx. 1 GB) · CloudFront egress: `< 10 GB` · CloudWatch logs (14-day retention): `< 1 GB`.
 
-| Item | Estimated cost |
-|---|---|
-| Lambda, API Gateway, S3, CloudFront, SQS, SNS, CloudWatch, SSM (standard parameters) | ~$0–3/month, mostly within free allowances |
-| AWS WAF (1 web ACL, 4 rules; the CloudFront Free plan is not available on the Free account plan) | ~$9/month |
-| CloudTrail (single trail, management events) | Free |
-| Optional realtime stack (ALB + Fargate + public IPv4) | ~$1.3/day, charged only on days it is enabled for demos |
-| Vercel Hobby, Supabase Free | $0 |
+#### Baseline Monthly AWS Costs
 
-Costs are further reduced through LocalStack, short log-retention periods, S3 lifecycle rules, resource tags, AWS Budgets, and tearing down the realtime stack when not in use. Credits are temporary discounts, not a long-term operating budget; if the course requires everything on AWS, the database can move to Amazon RDS by changing only the connection string and VPC parameters.
+| Service | Configuration | Unit Pricing | Est. / Month |
+| --- | --- | --- | ---: |
+| AWS WAF | 1 Web ACL + 4 rules | $5/Web ACL + $1/rule + $0.60/1M req | **\~$9.00** |
+| AWS Lambda | API & ImageProcessor (1,024 MB) | Free 1M requests & 400,000 GB-s/month | \~$0.00 |
+| Amazon API Gateway | HTTP API | \~$1.33/1M requests | \~$0.01–0.07 |
+| Amazon S3 | Media bucket, 30-day version retention | $0.025/GB-month; $0.005/1,000 PUTs | \~$0.05–0.10 |
+| Amazon CloudFront | Media CDN & API routing (`PriceClass_200`) | Free 1 TB & 10M requests/month | $0.00 |
+| SQS, SNS, CloudWatch | DLQ, email alerts, 14-day logs, alarms | Within Free Tier | $0.00 |
+| SSM Parameter Store, KMS | Standard `SecureString`, AWS managed key | Free | $0.00 |
+| ECR, CodeBuild | API image store, ARM build minutes | $0.10/GB-month; per-minute build billing | < $0.10 |
+| IAM, CloudFormation, Budgets | Roles, SAM stacks, 1 budget | Free | $0.00 |
+| **Baseline Total** | | | **\~$9.50/month** |
 
-### 10. Risks and Mitigations
+#### Optional Realtime Stack & Off-AWS Services
 
-| Risk | Impact | Mitigation |
-|---|---|---|
-| Low user adoption | High | Pilot with a group of students and prioritize simple posting and search flows |
-| Fraudulent listings | High | Ownership rules, reports, moderation, account status, and audit logs |
-| Unauthorized access or API abuse | High | JWT, least-privilege IAM, WAF rate limiting, origin-verify header, and negative tests |
-| Leaked secrets | High | SSM SecureString, no secrets in code, rotation of the origin-verify secret |
-| Malicious image uploads | High | Presigned constraints, MIME/magic-byte checks, limits, re-encoding, and private raw storage |
-| Duplicate or failed events | Medium | Idempotent object keys, deterministic output paths, retries, alarms, and SQS |
-| Unexpected costs | Medium | Budgets, alarms, lifecycle rules, log retention, and turning off the realtime stack |
-| Database interruption (Supabase Free pauses after 7 idle days, no restorable backups) | High | Restore before demos, scheduled access, and regular `pg_dump` backups |
-| Runtime end of support (`dotnet8`) | Medium | Plan migration to the `dotnet10` Lambda runtime |
-| Excessive scope expansion | Medium | Separate core features from future features and define acceptance criteria |
+| Component | Configuration / Plan | Per Day | Per Month (24/7) | Notes |
+| --- | --- | ---: | ---: | --- |
+| Application Load Balancer | 1 ALB, minimal LCU | \~$0.60 | \~$18.40 | Teardown after demos |
+| AWS Fargate | 1 ARM64 task (0.25 vCPU / 0.5 GB) | \~$0.30 | \~$9.00 | Setting `DesiredCount=0` alone still incurs ALB + IPv4 charges |
+| Public IPv4 Addresses | 2 ALB + 1 task ($0.005/hr/IP) | \~$0.36 | \~$10.95 | Delete full `realtime` stack when idle |
+| **Realtime Stack Total** | | **\~$1.26** | **\~$38.40** | Approx. $6.30/month for 5 demo days/month |
+| Vercel (`Hobby`) | Next.js static hosting | — | **$0** | Non-commercial usage |
+| Supabase (`Free`) | PostgreSQL Singapore (500 MB) | — | **$0** | Auto-pauses after 7 days idle; backed up via `pg_dump` |
+| GitHub Actions (`Free`) | Backend CI/CD | — | **$0** | 2,000 free min/month on private repos |
 
-### 11. Current Implementation Status
+#### Actual Recorded Usage (AWS Credit)
+- **October 2026:** approx. **$0.07** (early EC2/RDS console exploration — covered by credit).
+- **November 01–28, 2026:** approx. **$11.69** (Realtime stack from Nov 23: ELB $3.35, Public IPv4 $2.14, Fargate $1.64; AWS WAF from Nov 17: $3.45; one-time RDS/EC2 credit activation activity: $0.95 — covered by credit). Observed daily spend matches estimates (approx. $0.30/day WAF-only, $1.56/day with realtime enabled) with zero out-of-pocket card charges.
 
-The project is deployed to production:
+#### Six-Pillar Cost Control Strategy
+1. **Monitoring & Alerts:** AWS Budgets (`AWS-FreeTier-Budget` at $10/mo, plus planned 50%/80% alerts on the $170 credit), free Cost Anomaly Detection (`Default-Services-Monitor`), Cost Explorer (`RECORD_TYPE = Usage`), cost allocation tags (`Project=StudentMarket`, `Environment=dev`), and CloudWatch → SNS alarms.
+2. **Cost-Aware Architecture:** Zero hourly infrastructure in the default stack (no NAT Gateway at approx. $32/mo, RDS, or EC2); HTTP API (around 70% cheaper than REST API); SSM `SecureString` instead of Secrets Manager ($0.40/secret/mo); Vercel + Supabase instead of Amplify/RDS.
+3. **Traffic & Abuse Caps:** WAF rate limiting (500 req / 5 min / IP), API Gateway throttling (20 req/s, burst 50), `X-Origin-Verify` WAF-bypass guard, 10 MB presigned POST caps (8 images/listing), and SignalR message limits (64 KB, 1,000 chars).
+4. **Data & Log Lifecycle:** Auto-delete `raw/` after 7 days, noncurrent S3 versions after 30 days, incomplete multipart uploads after 7 days, CloudWatch logs 14 days, ECR lifecycle `KeepImages=5`, and paid S3 audit/detailed metrics disabled in `dev`.
+5. **On-Demand Realtime Stack:** Deploy only for demos (`.\Production\deploy.ps1 -Only realtime`, approx. 8–10 min) and tear down immediately afterward (`.\Production\teardown.ps1 -Only realtime`); chat gracefully falls back to REST. Eligible accounts can also switch to CloudFront flat-rate Free (`SubscribeFreePlan`) to save approx. $9/mo on WAF.
+6. **Team Engineering Discipline:** Daily local dev via LocalStack + Docker; single `dev` AWS environment; CI/CD deploy only on pushes to `main`; manual EF Core migrations (`SkipDatabaseSeed=true`); weekly Cost Explorer reviews and full `sam delete` cleanup at handoff.
 
-- Next.js frontend on Vercel with authentication, Google sign-in, product search, listing management, chat, policy pages, and an administrative interface;
-- ASP.NET Core 8 solution separating API, Application, Domain, Infrastructure, ImageProcessor, and Tests, running on Lambda behind API Gateway;
-- PostgreSQL on Supabase with EF Core migrations and the full marketplace domain model;
-- presigned S3 uploads and the S3-triggered .NET image processor with CloudFront delivery;
-- CloudFront as the API entry point protected by AWS WAF; secrets in SSM Parameter Store; CloudTrail and IAM Access Analyzer enabled;
-- optional realtime chat stack (ALB + ECS Fargate, image built by CodeBuild into ECR);
-- SAM/CloudFormation templates, LocalStack setup, automated backend tests, and frontend lint/typecheck/static export.
+---
 
-Remaining work: end-to-end testing with real accounts (Google sign-in, image listings, two-user realtime chat), fixing vulnerabilities reported by the ECR image scan, and migrating to the `dotnet10` Lambda runtime.
+### 7. Risk Assessment
 
-### 12. Expected Outcomes
+| Risk | Impact / Likelihood | Mitigation & Contingency |
+| --- | --- | --- |
+| Leaving optional `realtime` stack (ALB + Fargate + Public IPv4) running 24/7 or scaling `DesiredCount=0` without stack teardown (approx. $0.96–$1.26/day) | High / Medium | Run `teardown.ps1 -Only realtime` immediately post-demo; enforce $10/mo AWS Budget and Cost Anomaly Detection alerts |
+| API spam or oversized uploads driving up Lambda execution and S3 storage costs | Medium / Medium | Enforce WAF rate limits + API Gateway throttling (`429`), block direct API Gateway calls via `X-Origin-Verify`, and reject `>10 MB` files via presigned POST & `ImageProcessor` |
+| Supabase Free tier constraints (500 MB cap, 7-day inactivity pause, no automated PITR backup) | Medium / Low | Take regular `pg_dump` backups; connect via transaction pooler; swap connection string cleanly to Amazon RDS (`db.t4g.micro`) if full-AWS hosting is required |
+| Configuration drift or credential exposure | High / Low | Manage all stacks via SAM/CloudFormation, authenticate CI with GitHub OIDC, store secrets in SSM `SecureString`, and audit via CloudTrail |
 
-- A usable marketplace for the student community.
-- Secure authentication and listing-management workflows.
-- Direct uploads and optimized image delivery.
-- An API protected at the edge with WAF and origin verification.
-- A maintainable Clean Architecture backend and typed frontend.
-- Reproducible infrastructure and a local cloud emulation environment.
-- Operational, security, and cost-control documentation.
+---
 
-### References
+### 8. Expected Outcomes & Future Extensions
 
-- [Amazon API Gateway HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api.html)
-- [AWS Lambda with ASP.NET Core](https://docs.aws.amazon.com/lambda/latest/dg/csharp-package-asp.html)
-- [Amazon S3 presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html)
-- [CloudFront Origin Access Control](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html)
-- [AWS WAF Developer Guide](https://docs.aws.amazon.com/waf/latest/developerguide/)
-- [AWS Systems Manager Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html)
-- [Amazon ECS on AWS Fargate](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html)
-- [AWS SAM Developer Guide](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/)
-- [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/)
+#### Key Deliverables
+- A production-structured, Cloud-Native **Student Flea Market** platform with multi-layer edge security, event-driven WebP image processing, automated OIDC CI/CD, and modular SAM/CloudFormation templates.
+- Full semester AWS footprint governed within the **$170 AWS Credit** allowance with verified Cost Explorer telemetry.
+
+#### Optional Extensions (Not Enabled by Default)
+
+| Extension | Description | Est. Additional Cost |
+| --- | --- | --- |
+| AI Image Moderation | Use Amazon Rekognition to screen uploaded images before listing approval via existing service account | \~$1 / 1,000 images |
+| Category & Tag Suggestions | Use lightweight Amazon Bedrock models to suggest categories from listing titles/descriptions | Few cents / 1,000 listings |
+| Frontend on AWS Amplify | Fallback option if full-AWS hosting is mandated | \~$0–2/month |
+| Migrate DB to Amazon RDS | Switch from Supabase to `db.t4g.micro` Single-AZ (`20 GB gp3`) | +$20–28/mo (24/7), \~$8–12/mo scheduled |
+| Lambda Cost Optimization | Move to `arm64` Graviton (approx. 20% savings), ReadyToRun, Power Tuning, 7-day logs, reserved concurrency | Net cost reduction |
+| Operational Upgrades | Automate EF migrations in CI/CD, upgrade runtime to `.NET 10`, integrate online payment gateway | $0 (gateway fees only) |

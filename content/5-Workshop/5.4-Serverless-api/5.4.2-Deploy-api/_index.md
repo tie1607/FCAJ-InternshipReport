@@ -1,12 +1,12 @@
 ---
-title : "Deploy the API stack"
-date : 2024-01-01
-weight : 2
-chapter : false
-pre : " <b> 5.4.2 </b> "
+title: "Deploy the API stack"
+date: 2026-11-30
+weight: 2
+chapter: false
+pre: " <b> 5.4.2 </b> "
 ---
 
-#### Build and deploy
+### 1. Build and Deploy `student-market-dev`
 
 ```powershell
 sam build --template-file .\aws\iac\api.yaml --build-dir .\.aws-sam\build-api
@@ -20,23 +20,37 @@ sam deploy --template-file .\.aws-sam\build-api\template.yaml `
     "FrontendOrigins=http://localhost:3000"
 ```
 
-| Parameter | Value | Meaning |
-|---|---|---|
-| `MediaStackName` | `student-market-dev-media` | The stack whose exports are imported with `Fn::ImportValue`. |
-| `SsmParameterPath` | `/student-market/dev/api` | Path loaded at cold start (`SSM_CONFIG_PATH`). |
-| `SkipDatabaseSeed` | `true` | Migrations were already run manually through the session pooler. |
-| `EnforceOriginVerify` | `false` | Turned on in step 5.5, after CloudFront sends the header. |
-| `SubnetIds`, `SecurityGroupIds` | empty | Lambda runs outside a VPC — no NAT Gateway needed. |
-| `GoogleClientId`, `EmailUsername` | optional | Enable Google sign-in and real OTP emails. Without `EmailUsername`, OTP codes are only written to CloudWatch Logs. |
+#### Parameter Reference
 
-#### Review the IAM role
+| Parameter | Value | Explanation |
+| --- | --- | --- |
+| `MediaStackName` | `student-market-dev-media` | Imports `MediaBucketName`, `CloudFrontUrl`, and `AlertTopicArn` via `Fn::ImportValue`. |
+| `SsmParameterPath` | `/student-market/dev/api` | Passed to `SSM_CONFIG_PATH` and loaded at cold start. |
+| `SkipDatabaseSeed` | `true` | Migrations were already run manually via the Supabase session pooler (avoids running DB migrations on every cold start). |
+| `EnforceOriginVerify` | `false` | Enabled in **Step 5.5** once CloudFront is configured to inject `X-Origin-Verify`. |
+| `SubnetIds`, `SecurityGroupIds` | Empty | Keeps Lambda outside a VPC so no NAT Gateway is needed. |
+| `GoogleClientId`, `EmailUsername` | Optional | Enables Google Sign-In and SMTP OTP emails. Without `EmailUsername`, `Email:LogOnly` defaults to logging OTPs to CloudWatch. |
 
-Open the API function's execution role in the IAM console. It should only allow:
+---
 
-- `ssm:GetParametersByPath` on `/student-market/dev/api` and `kms:Decrypt` only via `ssm.ap-southeast-1.amazonaws.com`;
-- S3 actions on the media bucket needed to presign and confirm uploads;
-- writing its own CloudWatch log group.
+### 2. Audit the Least-Privilege IAM Execution Role
 
-No `*FullAccess` managed policy should be attached.
+Open **AWS Management Console → IAM → Roles** and locate the API Lambda execution role created by `student-market-dev`. Verify that its inline policies strictly allow only:
+- `ssm:GetParametersByPath` scoped to `arn:aws:ssm:ap-southeast-1:<account>:parameter/student-market/dev/api*` and `kms:Decrypt` conditioned on `ssm.ap-southeast-1.amazonaws.com`.
+- S3 actions on `<MediaBucketName>` strictly required for presigned uploads and object confirmation (`HeadObject`).
+- `logs:CreateLogStream` and `logs:PutLogEvents` on its own CloudWatch Log Group.
 
-Write down the `ApiBaseUrl` and `ApiOriginDomain` outputs.
+Confirm **zero** `*FullAccess` AWS managed policies are attached.
+
+---
+
+### 3. Record Stack Outputs
+
+```powershell
+aws cloudformation describe-stacks --stack-name student-market-dev `
+  --profile student-market --region ap-southeast-1 --query "Stacks[0].Outputs" --output table
+```
+
+Record **`ApiBaseUrl`** and **`ApiOriginDomain`** for **Steps 5.4.3 and 5.5**.
+
+<!-- Placeholder: insert screenshots of API Gateway HTTP API, Lambda Configuration, and IAM Role policy from static/images/5-Workshop/5.4-Serverless-api/ -->

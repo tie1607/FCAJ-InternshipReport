@@ -6,31 +6,51 @@ chapter: false
 pre: " <b> 1.2. </b> "
 ---
 
-# Tuần 2 — AWS Account, IAM, STS, CLI và Budget
+# AWS Account, IAM, STS, CLI, and Budgets
 
 **Thời gian:** 22/09/2026 – 26/09/2026
 
-## Mục tiêu tuần
+## Mục tiêu tuần 2
 
-Hiểu danh tính, xác thực, phân quyền và các công cụ cơ bản để thao tác với AWS.
+- Hiểu AWS nhận diện và cấp quyền cho các principal như thế nào: root user, IAM user, group, role và credential tạm thời.
+- Đọc được một tài liệu IAM policy JSON và dự đoán được kết quả đánh giá policy.
+- Dùng AWS CLI và AWS STS để kiểm tra danh tính đang gọi AWS và thông tin session trả về.
 
-## Nội dung học tập
+## Các nhiệm vụ trong tuần
 
-| Buổi | Ngày | Nội dung |
-|---:|---|---|
-| 1 | Thứ Ba, 22/09/2026 | Root user, MFA, IAM user/group/role và IAM Identity Center. |
-| 2 | Thứ Tư, 23/09/2026 | Cấu trúc JSON policy: Version, Statement, Effect, Action, Resource và Condition. |
-| 3 | Thứ Năm, 24/09/2026 | Allow, implicit deny, explicit deny; identity-based policy, resource-based policy, permissions boundary và SCP. |
-| 4 | Thứ Sáu, 25/09/2026 | Temporary credentials, STS AssumeRole, AWS CLI profile và Region. |
-| 5 | Thứ Bảy, 26/09/2026 | Least privilege; AWS Budgets, Cost Explorer và giới hạn của cảnh báo ngân sách. |
+| Thứ | Nhiệm vụ | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
+| --- | --- | --- | --- | --- |
+| 2 | - Học về root user, MFA, IAM user, group, role và IAM Identity Center | 22/09/2026 | 22/09/2026 | https://000002.awsfcaj.com/1-introduction/1.1-group-user/, https://000002.awsfcaj.com/1-introduction/1.3-iam-role/ |
+| 3 | - Nghiên cứu cấu trúc JSON policy: Version, Statement, Effect, Action, Resource và Condition | 23/09/2026 | 23/09/2026 | https://000002.awsfcaj.com/1-introduction/1.2-iam-policy/, https://000030.awsfcaj.com/1-introduce/ |
+| 4 | - Học về allow, implicit deny, explicit deny, identity-based policy, resource-based policy và permissions boundary | 24/09/2026 | 24/09/2026 | https://000044.awsfcaj.com/1-iam-intro/, https://000044.awsfcaj.com/4-configure-iam-role-with-condition/3-condition/, https://000030.awsfcaj.com/2-createpolicy/ |
+| 5 | - Cài AWS CLI v2, cấu hình profile và dùng STS AssumeRole để lấy credential tạm thời | 25/09/2026 | 25/09/2026 | https://000011.awsfcaj.com/1-introduce/, https://000011.awsfcaj.com/3-installcli/, https://000012.awsfcaj.com/2-aws-cli-access/ |
+| 6 | - Tạo AWS Budget, xem lại Cost Explorer và viết checklist bảo mật tài khoản | 26/09/2026 | 26/09/2026 | https://000007.awsfcaj.com/1-create-budget/, https://000034.awsfcaj.com/1-cost-explorer/ |
 
-## Setup cần biết
+Tuần này tập trung vào lý thuyết. Các liên kết tài liệu tham khảo trỏ tới phần giải thích khái niệm của từng lab FCJ; các bước thực hành được đọc để hiểu quy trình thay vì thực thi.
 
-Đọc các bước bảo vệ root bằng MFA, ưu tiên IAM Identity Center, cài AWS CLI v2, cấu hình SSO profile và tạo Budget. Budget không phải hard spending cap.
+## Kết quả đạt được trong tuần 2
+
+- Vẽ được quan hệ giữa root user, user, group, role và policy.
+- Giải thích được mọi trường trong một tài liệu IAM policy và tự viết một policy có khối `Condition`.
+- Hiểu thứ tự đánh giá: explicit deny, implicit deny, rồi mới đến allow, và permissions boundary nằm ở đâu.
+- Phân biệt được identity-based policy với resource-based policy và giải thích khi nào dùng cái nào.
+- Cài đặt và cấu hình AWS CLI v2 trên máy tính, bao gồm:
+  - Access Key
+  - Secret Key
+  - Default Region
+  - Named profile
+- Dùng AWS CLI và AWS STS để thực hiện các thao tác cơ bản như:
+  - Kiểm tra thông tin tài khoản và cấu hình
+  - Lấy danh sách region
+  - Xác nhận danh tính đang gọi bằng `get-caller-identity`
+  - Assume một role và đọc credential trả về
+- Có khả năng chuyển đổi qua lại giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
+- Tạo được budget tháng kèm ngưỡng chi phí và giải thích vì sao cảnh báo ngân sách là thông báo chứ không phải hạn mức cứng.
+
 
 ## Lệnh cơ bản để đọc hiểu
 
-Các lệnh dưới đây dùng để nhận diện cú pháp và tác dụng; không cần chạy nếu chưa có môi trường hoặc quyền phù hợp.
+Các lệnh dưới đây nhằm để nhận biết cú pháp và mục đích; không cần chạy nếu chưa có môi trường và quyền phù hợp.
 
 ```bash
 aws --version
@@ -41,24 +61,23 @@ aws sts get-caller-identity --profile learning
 aws ec2 describe-regions --profile learning
 ```
 
-## Kết quả đạt được
-
-- Giải thích các trường chính trong IAM policy.
-- Vẽ quan hệ giữa user, role và policy.
-- Viết checklist bảo mật tài khoản.
-- Nhận diện cách AWS CLI xác định profile, Region và danh tính gọi API.
-
 ## Câu hỏi tự kiểm tra
 
-- Khi nào nên dùng IAM role?
-- Explicit deny ảnh hưởng Allow như thế nào?
+- Khi nào nên dùng IAM role thay vì IAM user?
+- Explicit deny ảnh hưởng thế nào đến một allow?
 - Vì sao `iam:PassRole` khác `iam:CreateRole`?
+- Session token sau khi `AssumeRole` sẽ thế nào khi hết hạn?
 
 ## Nguồn học
 
-- [IAM best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)
-- [Policy evaluation logic](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html)
-- [IAM JSON policy elements](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html)
-- [AWS CLI v2 installation](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
-- [Configure IAM Identity Center for the CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html)
-- [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
+- [Lab 2 - IAM Group and IAM User](https://000002.awsfcaj.com/1-introduction/1.1-group-user/)
+- [Lab 2 - IAM Policy](https://000002.awsfcaj.com/1-introduction/1.2-iam-policy/)
+- [Lab 2 - IAM Role](https://000002.awsfcaj.com/1-introduction/1.3-iam-role/)
+- [Lab 11 - Command Line Operations with AWS CLI](https://000011.awsfcaj.com/1-introduce/)
+- [Lab 12 - AWS CLI Access with IAM Identity Center](https://000012.awsfcaj.com/2-aws-cli-access/)
+- [Lab 30 - IAM Permission Boundaries](https://000030.awsfcaj.com/2-createpolicy/)
+- [Lab 44 - IAM Policies and Conditions](https://000044.awsfcaj.com/4-configure-iam-role-with-condition/3-condition/)
+- [Lab 34 - Cost Visualization and Analytics](https://000034.awsfcaj.com/1-cost-explorer/)
+
+Các lab trên là tài liệu chính thức của FCJ; phần lý thuyết được ưu tiên đọc trước khi thực hành.
+

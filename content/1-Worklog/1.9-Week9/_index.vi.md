@@ -6,31 +6,42 @@ chapter: false
 pre: " <b> 1.9. </b> "
 ---
 
-# Tuần 9 — Monitoring, Logging và Auditing
+# Monitoring, Logging, and Auditing
 
 **Thời gian:** 05/11/2026 – 10/11/2026
 
-## Mục tiêu tuần
+## Mục tiêu tuần 9
 
-Phân biệt quan sát sức khỏe workload với theo dõi các hành động API trong tài khoản.
+- Phân biệt observability của workload (metric, log, trace) với việc kiểm toán hoạt động API trong tài khoản.
+- Đọc các metric CloudWatch quan trọng cho một workload serverless và thiết lập alarm trên đó.
+- Dùng CloudTrail để dựng lại chuyện gì đã xảy ra trong một sự cố.
 
-## Nội dung học tập
+## Các nhiệm vụ trong tuần
 
-| Buổi | Ngày | Nội dung |
-|---:|---|---|
-| 1 | Thứ Năm, 05/11/2026 | Metrics, logs, traces, events và audit records. |
-| 2 | Thứ Sáu, 06/11/2026 | CloudWatch metrics, logs, dashboard, alarm và log retention. |
-| 3 | Thứ Bảy, 07/11/2026 | Lambda/API Gateway metrics: invocations, errors, duration, latency và throttles. |
-| 4 | Thứ Hai, 09/11/2026 | CloudTrail Event history, management events, data events và trail. |
-| 5 | Thứ Ba, 10/11/2026 | Runbook triage cho lỗi 5xx, auth failure, timeout và phân tích nguyên nhân. |
+| Thứ | Nhiệm vụ | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
+| --- | --- | --- | --- | --- |
+| 2 | - Học về metric, log, trace, event và audit record, và khi nào cần tới loại nào | 05/11/2026 | 05/11/2026 | https://000008.awsfcaj.com/1-introduction/, https://000029.awsfcaj.com/1-introduce/ |
+| 3 | - Học về CloudWatch metric, log, dashboard, alarm và log retention | 06/11/2026 | 06/11/2026 | https://000008.awsfcaj.com/3-cloud-watch-metric/, https://000008.awsfcaj.com/4-cloud-watch-logs/ |
+| 4 | - Học về metric của Lambda và API Gateway: invocation, error, duration, latency và throttle | 07/11/2026 | 07/11/2026 | https://000085.awsfcaj.com/2-cloudwatch-monitor/, https://000085.awsfcaj.com/3-x-ray-trace/ |
+| 5 | - Học về CloudTrail Event history, management event, data event và trail | 09/11/2026 | 09/11/2026 | https://000033.awsfcaj.com/5-create-cloudtrail/, https://000140.awsfcaj.com/3-x-ray-trace/ |
+| 6 | - Viết runbook xử lý sự cố cho lỗi 5xx, lỗi phân quyền, timeout và phân tích nguyên nhân gốc | 10/11/2026 | 10/11/2026 | https://000074.awsfcaj.com/3-createvpcflowlogs/, https://000074.awsfcaj.com/5-monitoring/ |
 
-## Setup cần biết
+Tuần này tập trung vào lý thuyết. Các liên kết tài liệu tham khảo trỏ tới phần giải thích khái niệm của từng lab FCJ; các bước thực hành được đọc để hiểu quy trình thay vì thực thi.
 
-Đọc vị trí xem CloudWatch Logs/Alarms và CloudTrail Event history. Không cần tạo alarm hay trail.
+## Kết quả đạt được trong tuần 9
+
+- So sánh được CloudWatch và CloudTrail và viết được một câu tóm tắt khác biệt: workload cho biết đang xảy ra gì, CloudTrail cho biết ai đã làm gì.
+- Vẽ được luồng observability của một request đi qua API Gateway và Lambda, đánh dấu metric phát sinh ở từng điểm.
+- Xem lại các metric tiêu chuẩn của Lambda và API Gateway và nêu tên bốn metric quan trọng nhất: error, throttle, duration và số request đồng thời.
+- Viết runbook xử lý lỗi 5xx với thứ tự các bước kiểm tra, log group cần mở và điểm quyết định cho từng nhánh.
+- Giải thích management event và data event, liệt kê các data event mặc định không được ghi.
+- Phân biệt Event history mặc định 90 ngày với trail lưu event vào S3 lâu hơn.
+- Mô tả cách thiết lập log retention kiểm soát chi phí và cách đặt hợp lý theo từng log group.
+
 
 ## Lệnh cơ bản để đọc hiểu
 
-Các lệnh dưới đây dùng để nhận diện cú pháp và tác dụng; không cần chạy nếu chưa có môi trường hoặc quyền phù hợp.
+Các lệnh dưới đây nhằm để nhận biết cú pháp và mục đích; không cần chạy nếu chưa có môi trường và quyền phù hợp.
 
 ```bash
 aws logs describe-log-groups
@@ -38,22 +49,23 @@ aws cloudwatch describe-alarms
 aws cloudtrail lookup-events --max-results 5
 ```
 
-## Kết quả đạt được
-
-- Lập bảng so sánh CloudWatch và CloudTrail.
-- Viết runbook xử lý lỗi 5xx.
-- Vẽ luồng quan sát request qua API Gateway và Lambda.
-- Giải thích management event và data event.
-
 ## Câu hỏi tự kiểm tra
 
-- CloudTrail có thay thế application log không?
-- Event history có mặc định chứa S3 object-level events không?
-- Metric, log và trace trả lời các câu hỏi khác nhau thế nào?
+- CloudTrail có thay thế được application log không?
+- Event history có bao gồm event ở mức object của S3 không?
+- Metric, log và trace trả lời những câu hỏi khác nhau thế nào?
+- Những data event nào của CloudTrail cần được cấu hình tường minh?
 
 ## Nguồn học
 
-- [CloudWatch Concepts](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html)
-- [CloudWatch Logs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html)
-- [What is CloudTrail?](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html)
-- [CloudTrail Event History](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html)
+- [Lab 8 - Monitoring with Amazon CloudWatch](https://000008.awsfcaj.com/1-introduction/)
+- [Lab 8 - CloudWatch Metrics](https://000008.awsfcaj.com/3-cloud-watch-metric/)
+- [Lab 8 - CloudWatch Logs](https://000008.awsfcaj.com/4-cloud-watch-logs/)
+- [Lab 29 - Monitoring with CloudWatch and Grafana](https://000029.awsfcaj.com/4-monitoringwithgrafana/)
+- [Lab 74 - VPC Flow Logs](https://000074.awsfcaj.com/3-createvpcflowlogs/)
+- [Lab 85 - Monitoring Serverless Applications](https://000085.awsfcaj.com/2-cloudwatch-monitor/)
+- [Lab 85 - Tracing with X-Ray](https://000085.awsfcaj.com/3-x-ray-trace/)
+- [Lab 140 - Distributed Tracing with X-Ray and CloudWatch](https://000140.awsfcaj.com/3-x-ray-trace/)
+
+Các lab trên là tài liệu chính thức của FCJ; phần lý thuyết được ưu tiên đọc trước khi thực hành.
+

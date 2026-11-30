@@ -10,15 +10,15 @@ chapter: false
 
 ## Student Information
 
-&emsp; **Full Name:** Tran Binh Minh
+&emsp; **Full Name:** Vu Dinh Quang Tien
 
-&emsp; **Phone Number:** 0903523399
+&emsp; **Phone Number:** 0707103510
 
-&emsp; **Email:** <minhtb1105@gmail.com>
+&emsp; **Email:** <tienvdqse183672@fpt.edu.vn>
 
 &emsp; **University:** FPT University
 
-&emsp; **Major:** Artificial Intelligence
+&emsp; **Major:** Software Engineer
 
 &emsp; **Class:** AWS092026
 

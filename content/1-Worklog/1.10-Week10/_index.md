@@ -6,27 +6,43 @@ chapter: false
 pre: " <b> 1.10. </b> "
 ---
 
-# Week 10 — AWS IoT Core, MQTT, and Data Pipelines
+# AWS IoT Core, MQTT, and Data Pipelines
 
 **Timeline:** 11/11/2026 – 17/11/2026
 
-## Weekly objective
+## Week 10 Objectives
 
-Understand how telemetry moves from devices into AWS storage and processing services.
+- Understand how telemetry moves from a device into AWS storage and processing services.
+- Register a device identity with certificates and policies, and restrict topic access.
+- Store raw telemetry in S3 in a way that can later be catalogued and queried.
 
-## Learning plan
+## Tasks to be carried out this week
 
-| Session | Date | Topic |
-|---:|---|---|
-| 1 | Wed, 11/11/2026 | IoT concepts, MQTT, brokers, publish/subscribe, topics, and QoS. |
-| 2 | Thu, 12/11/2026 | AWS IoT Things, X.509 certificates, IoT policies, client IDs, and topic authorization. |
-| 3 | Fri, 13/11/2026 | IoT Rules, rule actions, IAM roles, and telemetry flows into S3 or Lambda. |
-| 4 | Mon, 16/11/2026 | Raw data in S3, object-key design, retries/idempotency, and the small-files problem. |
-| 5 | Tue, 17/11/2026 | Glue Data Catalog, crawlers, ETL, and how Glue differs from S3 storage. |
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Learn about IoT concepts: MQTT, brokers, publish/subscribe, topics, and QoS | 11/11/2026 | 11/11/2026 | https://000054.awsfcaj.com/2-messaging-options/8-mqtt-pub-sub/, https://000035.awsfcaj.com/1-introduce/ |
+| 3 | - Learn about AWS IoT Things, X.509 certificates, IoT policies, client IDs, and topic authorization | 12/11/2026 | 12/11/2026 | https://000054.awsfcaj.com/2-messaging-options/8-mqtt-pub-sub/, https://000070.awsfcaj.com/1-prepare/ |
+| 4 | - Learn about IoT Rules, rule actions, IAM roles, and telemetry flows into S3 or Lambda | 13/11/2026 | 13/11/2026 | https://000035.awsfcaj.com/3-ingestandstore/3.2-createdeliverystream/, https://000022.awsfcaj.com/5-createlambdafunction/ |
+| 5 | - Learn about raw data in S3, object-key design, retries and idempotency, and the small-files problem | 16/11/2026 | 16/11/2026 | https://000035.awsfcaj.com/3-ingestandstore/, https://000070.awsfcaj.com/2-datapre/2.2-profiling/ |
+| 6 | - Learn about the Glue Data Catalog, crawlers, ETL, and how Glue differs from S3 storage | 17/11/2026 | 17/11/2026 | https://000035.awsfcaj.com/4-createdatacatalog/, https://000040.awsfcaj.com/3-costandusageanalysis/ |
 
-## Setup to understand
+This week focuses on theory. The reference material links point to the conceptual sections of each FCJ lab; the hands-on steps are read to understand the workflow rather than executed.
 
-Review how to register a Thing, certificate, and policy and use the MQTT test client. A real certificate or device is not required.
+
+
+
+
+
+
+## Week 10 Achievements
+
+- Drew the flow `Device → IoT Core → Rule → S3` and the flow `Device → IoT Core → Rule → Lambda → DynamoDB`.
+- Explained what an IoT policy is used for and how it differs from an IAM policy.
+- Explained why publish and subscribe permissions should be restricted by topic, and what an unrestricted policy exposes.
+- Designed a topic naming scheme and a JSON payload for a weather station, and explained the design choices.
+- Explained the role of the IAM role that a rule uses to write into S3 or invoke Lambda.
+- Described how the S3 object key determines the partitioning of the raw data, and why a small-files problem appears at high event rates.
+- Explained what a Glue crawler does: it stores metadata in the Data Catalog, not the data itself.
 
 ## Reference model
 
@@ -41,23 +57,22 @@ weather/station-01/telemetry
 }
 ```
 
-## Learning outcomes
-
-- Drew the flow `Device → IoT Core → Rule → S3`.
-- Drew the flow `Device → IoT Core → Rule → Lambda → DynamoDB`.
-- Explained the roles of IoT policies, IAM roles, and Glue crawlers.
-- Designed a topic and JSON payload for a weather station.
-
 ## Self-review questions
 
 - How is an IoT policy different from an IAM policy?
 - Why should publish/subscribe permissions be restricted by topic?
 - Does a Glue crawler store data or metadata?
+- How does the S3 object key affect the way raw telemetry is partitioned?
 
 ## Learning resources
 
-- [AWS IoT Core Overview](https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html)
-- [IoT Core Getting Started](https://docs.aws.amazon.com/iot/latest/developerguide/iot-gs.html)
-- [AWS IoT Rules](https://docs.aws.amazon.com/iot/latest/developerguide/iot-rules.html)
-- [AWS Glue Overview](https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html)
-- [Glue Crawlers](https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html)
+- [Lab 35 - Data Lake Fundamentals on AWS](https://000035.awsfcaj.com/1-introduce/)
+- [Lab 35 - Create Data Catalog](https://000035.awsfcaj.com/4-createdatacatalog/)
+- [Lab 40 - Cost Data Analysis with Glue and Athena](https://000040.awsfcaj.com/3-costandusageanalysis/)
+- [Lab 54 - MQTT Publish and Subscribe](https://000054.awsfcaj.com/2-messaging-options/8-mqtt-pub-sub/)
+- [Lab 70 - Building a Data Lake with Your Own Data](https://000070.awsfcaj.com/2-datapre/)
+- [Lab 72 - Data Analytics Services Overview](https://000072.awsfcaj.com/1-introduce/)
+- [Lab 105 - Data Engineering Immersion Day](https://000105.awsfcaj.com/4-transformingdatawithglue/)
+
+The labs above are the official FCJ materials; the conceptual sections are read first, then the hands-on steps.
+
