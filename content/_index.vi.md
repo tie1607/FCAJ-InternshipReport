@@ -17,7 +17,7 @@ chapter: false
 
 &emsp; **Trường:** FPT University
 
-&emsp; **Ngành:** Software Engineer
+&emsp; **Ngành:** Kỹ thuật phần mềm
 
 &emsp; **Lớp:** AWS092026
 
