@@ -26,7 +26,6 @@ pre: " <b> 1.4. </b> "
 | 5 | - Học về versioning, delete marker, noncurrent version, SSE-S3 và SSE-KMS | 08/10/2026 | 08/10/2026 | https://000057.awsfcaj.com/8-versioning/, https://000033.awsfcaj.com/3-create-kms/ |
 | 6 | - Học về lifecycle transition và expiration, replication và kiểm soát chi phí | 09/10/2026 | 09/10/2026 | https://000057.awsfcaj.com/9-moveobject/, https://000057.awsfcaj.com/10-s3ccr/ |
 
-Tuần này tập trung vào lý thuyết. Các liên kết tài liệu tham khảo trỏ tới phần giải thích khái niệm của từng lab FCJ; các bước thực hành được đọc để hiểu quy trình thay vì thực thi.
 
 ## Kết quả đạt được trong tuần 4
 
@@ -66,6 +65,4 @@ aws s3api get-bucket-versioning --bucket BUCKET_NAME
 - [Lab 69 - S3 Security Best Practices](https://000069.awsfcaj.com/1-introduce/)
 - [Lab 69 - Block Public ACLs](https://000069.awsfcaj.com/5-blockpublicacls/)
 - [Lab 33 - Encryption with AWS KMS](https://000033.awsfcaj.com/3-create-kms/)
-
-Các lab trên là tài liệu chính thức của FCJ; phần lý thuyết được ưu tiên đọc trước khi thực hành.
 

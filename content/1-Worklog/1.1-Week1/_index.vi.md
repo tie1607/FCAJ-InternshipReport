@@ -26,8 +26,6 @@ pre: " <b> 1.1. </b> "
 | 4 | - Mở AWS Console, chọn Region, tìm dịch vụ và mở Billing dashboard; xem lại AWS Free Tier và trang pricing | 18/09/2026 | 18/09/2026 | https://000007.awsfcaj.com/1-create-budget/, https://000009.awsfcaj.com/1-support-plans/ |
 | 5 | - Vẽ mind map các nhóm dịch vụ AWS và lập bảng so sánh on-premises với cloud | 21/09/2026 | 21/09/2026 | https://000009.awsfcaj.com/2-access-support/2.1-support-types/, https://000007.awsfcaj.com/2-cost-budgets/ |
 
-Tuần này tập trung vào lý thuyết. Các liên kết tài liệu tham khảo trỏ tới phần giải thích khái niệm của từng lab FCJ; các bước thực hành được đọc để hiểu quy trình thay vì thực thi.
-
 ## Kết quả đạt được trong tuần 1
 
 - Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản:
@@ -68,6 +66,4 @@ aws ec2 describe-regions --profile learning
 - [Lab 7 - Managing Costs with AWS Budgets](https://000007.awsfcaj.com/1-create-budget/)
 - [Lab 9 - Getting Help with AWS Support](https://000009.awsfcaj.com/1-support-plans/)
 - [Explore AWS Services (FCJ track 1)](https://cloudjourney.awsfcaj.com/1-explore/)
-
-Các lab trên là tài liệu chính thức của FCJ; phần lý thuyết được ưu tiên đọc trước khi thực hành.
 

@@ -26,8 +26,6 @@ pre: " <b> 1.7. </b> "
 | 5 | - Học về Lambda execution role, least privilege và dùng AWS SDK với DynamoDB | 27/10/2026 | 27/10/2026 | https://000078.awsfcaj.com/2-resize-image-function/2-3-create-policy-access-s3/ |
 | 6 | - Học về xử lý lỗi, retry, idempotency và gọi đồng bộ so với bất đồng bộ | 28/10/2026 | 28/10/2026 | https://000047.awsfcaj.com/5-error-handling/, https://000083.awsfcaj.com/2-create-sqs-and-sns/ |
 
-Tuần này tập trung vào lý thuyết. Các liên kết tài liệu tham khảo trỏ tới phần giải thích khái niệm của từng lab FCJ; các bước thực hành được đọc để hiểu quy trình thay vì thực thi.
-
 ## Kết quả đạt được trong tuần 7
 
 - Vẽ được chuỗi `Client → API Gateway → Lambda → DynamoDB` và ghi rõ vai trò của từng thành phần.
@@ -67,6 +65,4 @@ aws apigatewayv2 get-apis
 - [Lab 78 - Serverless Backend with Lambda, S3, DynamoDB](https://000078.awsfcaj.com/1-introduce/)
 - [Lab 83 - Event Processing with SQS and SNS](https://000083.awsfcaj.com/2-create-sqs-and-sns/)
 - [Lab 135 - Frontend Integration with API Gateway](https://000135.awsfcaj.com/2-config-api-gw/)
-
-Các lab trên là tài liệu chính thức của FCJ; phần lý thuyết được ưu tiên đọc trước khi thực hành.
 

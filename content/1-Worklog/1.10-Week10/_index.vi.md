@@ -26,8 +26,6 @@ pre: " <b> 1.10. </b> "
 | 5 | - Học về dữ liệu thô trong S3, thiết kế object key, retry và idempotency, và vấn đề nhiều file nhỏ | 16/11/2026 | 16/11/2026 | https://000035.awsfcaj.com/3-ingestandstore/, https://000070.awsfcaj.com/2-datapre/2.2-profiling/ |
 | 6 | - Học về Glue Data Catalog, crawler, ETL và Glue khác S3 storage như thế nào | 17/11/2026 | 17/11/2026 | https://000035.awsfcaj.com/4-createdatacatalog/, https://000040.awsfcaj.com/3-costandusageanalysis/ |
 
-Tuần này tập trung vào lý thuyết. Các liên kết tài liệu tham khảo trỏ tới phần giải thích khái niệm của từng lab FCJ; các bước thực hành được đọc để hiểu quy trình thay vì thực thi.
-
 ## Kết quả đạt được trong tuần 10
 
 - Vẽ được luồng `Device → IoT Core → Rule → S3` và luồng `Device → IoT Core → Rule → Lambda → DynamoDB`.
@@ -68,6 +66,3 @@ weather/station-01/telemetry
 - [Lab 70 - Building a Data Lake with Your Own Data](https://000070.awsfcaj.com/2-datapre/)
 - [Lab 72 - Data Analytics Services Overview](https://000072.awsfcaj.com/1-introduce/)
 - [Lab 105 - Data Engineering Immersion Day](https://000105.awsfcaj.com/4-transformingdatawithglue/)
-
-Các lab trên là tài liệu chính thức của FCJ; phần lý thuyết được ưu tiên đọc trước khi thực hành.
-

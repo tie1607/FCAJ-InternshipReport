@@ -26,14 +26,6 @@ pre: " <b> 1.9. </b> "
 | 5 | - Learn about CloudTrail Event history, management events, data events, and trails | 09/11/2026 | 09/11/2026 | https://000033.awsfcaj.com/5-create-cloudtrail/, https://000140.awsfcaj.com/3-x-ray-trace/ |
 | 6 | - Write a triage runbook for 5xx errors, authorization failures, timeouts, and root-cause analysis | 10/11/2026 | 10/11/2026 | https://000074.awsfcaj.com/3-createvpcflowlogs/, https://000074.awsfcaj.com/5-monitoring/ |
 
-This week focuses on theory. The reference material links point to the conceptual sections of each FCJ lab; the hands-on steps are read to understand the workflow rather than executed.
-
-
-
-
-
-
-
 ## Week 9 Achievements
 
 - Compared CloudWatch and CloudTrail and wrote one sentence describing the difference: the workload says what is happening, CloudTrail says who did what.
@@ -71,6 +63,3 @@ aws cloudtrail lookup-events --max-results 5
 - [Lab 85 - Monitoring Serverless Applications](https://000085.awsfcaj.com/2-cloudwatch-monitor/)
 - [Lab 85 - Tracing with X-Ray](https://000085.awsfcaj.com/3-x-ray-trace/)
 - [Lab 140 - Distributed Tracing with X-Ray and CloudWatch](https://000140.awsfcaj.com/3-x-ray-trace/)
-
-The labs above are the official FCJ materials; the conceptual sections are read first, then the hands-on steps.
-

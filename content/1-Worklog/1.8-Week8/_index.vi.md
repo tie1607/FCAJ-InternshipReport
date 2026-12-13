@@ -26,8 +26,6 @@ pre: " <b> 1.8. </b> "
 | 5 | - Học về SAM template, thuộc tính Transform, resource Lambda và API, build, package và deploy | 03/11/2026 | 03/11/2026 | https://000080.awsfcaj.com/3-deploy-lambda-function/, https://000080.awsfcaj.com/4-config-api-gw/ |
 | 6 | - Học về DeletionPolicy, Retain và Snapshot, dọn dẹp stack và rà soát template về mặt bảo mật | 04/11/2026 | 04/11/2026 | https://000037.awsfcaj.com/5-cleanup/, https://000102.awsfcaj.com/6-cleanup/ |
 
-Tuần này tập trung vào lý thuyết. Các liên kết tài liệu tham khảo trỏ tới phần giải thích khái niệm của từng lab FCJ; các bước thực hành được đọc để hiểu quy trình thay vì thực thi.
-
 ## Kết quả đạt được trong tuần 8
 
 - Chú thích được một template CloudFormation và một template SAM, đánh dấu mục đích của từng phần.
@@ -67,6 +65,4 @@ aws cloudformation describe-stacks --stack-name STACK_NAME
 - [Lab 76 - AWS CDK Advanced](https://000076.awsfcaj.com/)
 - [Lab 80 - Deployment Automation with AWS SAM](https://000080.awsfcaj.com/3-deploy-lambda-function/)
 - [Lab 102 - Infrastructure as Code Workshop Series](https://000102.awsfcaj.com/1-introduction/)
-
-Các lab trên là tài liệu chính thức của FCJ; phần lý thuyết được ưu tiên đọc trước khi thực hành.
 

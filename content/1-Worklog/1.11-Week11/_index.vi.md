@@ -26,8 +26,6 @@ pre: " <b> 1.11. </b> "
 | 5 | - Học về các yếu tố chi phí: compute, storage, request, data transfer, NAT và log | 21/11/2026 | 21/11/2026 | https://000064.awsfcaj.com/1-preparation/, https://000042.awsfcaj.com/1-what-is-savings-plan/ |
 | 6 | - Học về trade-off, Architecture Decision Record và reference architecture | 23/11/2026 | 23/11/2026 | https://000034.awsfcaj.com/2-filter-and-group/, https://000040.awsfcaj.com/3-costandusageanalysis/3.3-taggingandcost/ |
 
-Tuần này tập trung vào lý thuyết. Các liên kết tài liệu tham khảo trỏ tới phần giải thích khái niệm của từng lab FCJ; các bước thực hành được đọc để hiểu quy trình thay vì thực thi.
-
 ## Kết quả đạt được trong tuần 11
 
 - Hoàn thành một checklist Well-Architected mẫu và xác định được trụ cột yếu nhất trong thiết kế được xem lại.
@@ -67,6 +65,3 @@ aws health describe-events
 - [Lab 44 - Introduction about IAM](https://000044.awsfcaj.com/1-iam-intro/)
 - [Lab 64 - Cost and Usage Governance](https://000064.awsfcaj.com/1-preparation/)
 - [Lab 101 - Well-Architected Integration](https://000101.awsfcaj.com/5-well-architected-integration/)
-
-Các lab trên là tài liệu chính thức của FCJ; phần lý thuyết được ưu tiên đọc trước khi thực hành.
-

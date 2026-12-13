@@ -26,14 +26,6 @@ pre: " <b> 1.3. </b> "
 | 5 | - Learn about Security Groups, IAM instance profiles, SSH connection methods, and Elastic IP | 01/10/2026 | 01/10/2026 | https://000048.awsfcaj.com/3-iamroleec2/, https://000058.awsfcaj.com/3-accessibilitytoinstances/ |
 | 6 | - Learn about the EC2 lifecycle: launch, reboot, stop, start, terminate, and the cost of a public IPv4 address | 02/10/2026 | 02/10/2026 | https://000004.awsfcaj.com/5-amazonec2basic/, https://000004.awsfcaj.com/8-costusagegovernance/ |
 
-This week focuses on theory. The reference material links point to the conceptual sections of each FCJ lab; the hands-on steps are read to understand the workflow rather than executed.
-
-
-
-
-
-
-
 ## Week 3 Achievements
 
 - Drew the relationships among EC2, AMI, EBS volume, Security Group, and IAM role with one diagram.
@@ -74,6 +66,4 @@ aws ssm describe-instance-information --region ap-southeast-1
 - [Lab 48 - IAM Roles for EC2](https://000048.awsfcaj.com/3-iamroleec2/)
 - [Lab 58 - Systems Manager Session Manager](https://000058.awsfcaj.com/3-accessibilitytoinstances/)
 - [Lab 88 - EBS Data Lifecycle Manager](https://000088.awsfcaj.com/3-singlepolicyschedule/)
-
-The labs above are the official FCJ materials; the conceptual sections are read first, then the hands-on steps.
 

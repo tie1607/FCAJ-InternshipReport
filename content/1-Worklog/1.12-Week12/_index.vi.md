@@ -26,8 +26,6 @@ pre: " <b> 1.12. </b> "
 | 5 | - Rà soát bảo mật và vận hành: IAM role least-privilege, rule WAF, CloudWatch alarm → SNS, CloudTrail, IAM Access Analyzer | 27/11/2026 | 27/11/2026 | https://000026.awsfcaj.com/3-useawswaf/3.1-createswebacl/, https://000085.awsfcaj.com/2-cloudwatch-monitor/, https://000139.awsfcaj.com/2-build-sam-pipeline/ |
 | 6 | - Rà soát IaC với AWS SAM/CloudFormation (4 stack), chi phí với Budgets/Cost Explorer, và viết kế hoạch dọn dẹp, sơ đồ cuối cùng, ADR và phần suy nghiệm | 29/11/2026 | 29/11/2026 | https://000080.awsfcaj.com/4-config-api-gw/, https://000035.awsfcaj.com/4-createdatacatalog/, https://000072.awsfcaj.com/1-introduce/ |
 
-Tuần này tập trung vào lý thuyết. Các liên kết tài liệu tham khảo trỏ tới phần giải thích khái niệm của từng lab FCJ; các bước thực hành được đọc để hiểu quy trình thay vì thực thi.
-
 ## Kết quả đạt được trong tuần 12
 
 - Hoàn thành sơ đồ kiến trúc Student Market và phần giải thích luồng dữ liệu cho cả luồng API và luồng upload ảnh.
@@ -136,6 +134,3 @@ aws logs filter-log-events --log-group-name LOG_GROUP --filter-pattern "ERROR"
 - [Lab 135 - Frontend Integration with API Gateway](https://000135.awsfcaj.com/2-config-api-gw/)
 - [Lab 137 - Content Delivery Setup with CloudFront](https://000137.awsfcaj.com/4-create-cloud-front/)
 - [Lab 139 - DevOps for Document Management System](https://000139.awsfcaj.com/2-build-sam-pipeline/)
-
-Các lab trên là tài liệu chính thức của FCJ; phần lý thuyết được ưu tiên đọc trước khi thực hành.
-

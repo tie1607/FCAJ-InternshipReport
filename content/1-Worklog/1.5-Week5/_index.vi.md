@@ -26,8 +26,6 @@ pre: " <b> 1.5. </b> "
 | 5 | - Học về Security Group có trạng thái và Network ACL không có trạng thái | 14/10/2026 | 14/10/2026 | https://000003.awsfcaj.com/2-firewallinvpc/2.1-securitygroup/, https://000003.awsfcaj.com/2-firewallinvpc/2.2-networkacls/ |
 | 6 | - Học về VPC Endpoint: S3 Gateway Endpoint và Interface Endpoint, hành vi DNS, kết nối và chi phí | 15/10/2026 | 15/10/2026 | https://000111.awsfcaj.com/3-s3-vpc/, https://000111.awsfcaj.com/4-s3-onprem/4.2-create-interface-enpoint/, https://000111.awsfcaj.com/5-policy/ |
 
-Tuần này tập trung vào lý thuyết. Các liên kết tài liệu tham khảo trỏ tới phần giải thích khái niệm của từng lab FCJ; các bước thực hành được đọc để hiểu quy trình thay vì thực thi.
-
 ## Kết quả đạt được trong tuần 5
 
 - Hoàn thành bảng IP plan và vẽ sơ đồ VPC hai AZ với subnet public và private.
@@ -65,6 +63,3 @@ aws ec2 describe-vpc-endpoints
 - [Lab 92 - VPC Endpoints for AWS Services](https://000092.awsfcaj.com/6-vpcendpointaws/)
 - [Lab 111 - Access S3 from a VPC](https://000111.awsfcaj.com/3-s3-vpc/)
 - [Lab 111 - VPC Endpoint Policies](https://000111.awsfcaj.com/5-policy/)
-
-Các lab trên là tài liệu chính thức của FCJ; phần lý thuyết được ưu tiên đọc trước khi thực hành.
-

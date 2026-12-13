@@ -26,8 +26,6 @@ pre: " <b> 1.9. </b> "
 | 5 | - Học về CloudTrail Event history, management event, data event và trail | 09/11/2026 | 09/11/2026 | https://000033.awsfcaj.com/5-create-cloudtrail/, https://000140.awsfcaj.com/3-x-ray-trace/ |
 | 6 | - Viết runbook xử lý sự cố cho lỗi 5xx, lỗi phân quyền, timeout và phân tích nguyên nhân gốc | 10/11/2026 | 10/11/2026 | https://000074.awsfcaj.com/3-createvpcflowlogs/, https://000074.awsfcaj.com/5-monitoring/ |
 
-Tuần này tập trung vào lý thuyết. Các liên kết tài liệu tham khảo trỏ tới phần giải thích khái niệm của từng lab FCJ; các bước thực hành được đọc để hiểu quy trình thay vì thực thi.
-
 ## Kết quả đạt được trong tuần 9
 
 - So sánh được CloudWatch và CloudTrail và viết được một câu tóm tắt khác biệt: workload cho biết đang xảy ra gì, CloudTrail cho biết ai đã làm gì.
@@ -66,6 +64,3 @@ aws cloudtrail lookup-events --max-results 5
 - [Lab 85 - Monitoring Serverless Applications](https://000085.awsfcaj.com/2-cloudwatch-monitor/)
 - [Lab 85 - Tracing with X-Ray](https://000085.awsfcaj.com/3-x-ray-trace/)
 - [Lab 140 - Distributed Tracing with X-Ray and CloudWatch](https://000140.awsfcaj.com/3-x-ray-trace/)
-
-Các lab trên là tài liệu chính thức của FCJ; phần lý thuyết được ưu tiên đọc trước khi thực hành.
-

@@ -26,14 +26,6 @@ pre: " <b> 1.10. </b> "
 | 5 | - Learn about raw data in S3, object-key design, retries and idempotency, and the small-files problem | 16/11/2026 | 16/11/2026 | https://000035.awsfcaj.com/3-ingestandstore/, https://000070.awsfcaj.com/2-datapre/2.2-profiling/ |
 | 6 | - Learn about the Glue Data Catalog, crawlers, ETL, and how Glue differs from S3 storage | 17/11/2026 | 17/11/2026 | https://000035.awsfcaj.com/4-createdatacatalog/, https://000040.awsfcaj.com/3-costandusageanalysis/ |
 
-This week focuses on theory. The reference material links point to the conceptual sections of each FCJ lab; the hands-on steps are read to understand the workflow rather than executed.
-
-
-
-
-
-
-
 ## Week 10 Achievements
 
 - Drew the flow `Device → IoT Core → Rule → S3` and the flow `Device → IoT Core → Rule → Lambda → DynamoDB`.
@@ -73,6 +65,3 @@ weather/station-01/telemetry
 - [Lab 70 - Building a Data Lake with Your Own Data](https://000070.awsfcaj.com/2-datapre/)
 - [Lab 72 - Data Analytics Services Overview](https://000072.awsfcaj.com/1-introduce/)
 - [Lab 105 - Data Engineering Immersion Day](https://000105.awsfcaj.com/4-transformingdatawithglue/)
-
-The labs above are the official FCJ materials; the conceptual sections are read first, then the hands-on steps.
-

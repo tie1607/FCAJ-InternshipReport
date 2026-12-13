@@ -26,14 +26,6 @@ pre: " <b> 1.8. </b> "
 | 5 | - Learn about SAM templates, the Transform property, Lambda and API resources, build, package, and deploy | 03/11/2026 | 03/11/2026 | https://000080.awsfcaj.com/3-deploy-lambda-function/, https://000080.awsfcaj.com/4-config-api-gw/ |
 | 6 | - Learn about DeletionPolicy, Retain and Snapshot, stack cleanup, and reviewing a template for security issues | 04/11/2026 | 04/11/2026 | https://000037.awsfcaj.com/5-cleanup/, https://000102.awsfcaj.com/6-cleanup/ |
 
-This week focuses on theory. The reference material links point to the conceptual sections of each FCJ lab; the hands-on steps are read to understand the workflow rather than executed.
-
-
-
-
-
-
-
 ## Week 8 Achievements
 
 - Annotated a CloudFormation and a SAM YAML template, marking every section with its purpose.
@@ -72,6 +64,3 @@ aws cloudformation describe-stacks --stack-name STACK_NAME
 - [Lab 76 - AWS CDK Advanced](https://000076.awsfcaj.com/)
 - [Lab 80 - Deployment Automation with AWS SAM](https://000080.awsfcaj.com/3-deploy-lambda-function/)
 - [Lab 102 - Infrastructure as Code Workshop Series](https://000102.awsfcaj.com/1-introduction/)
-
-The labs above are the official FCJ materials; the conceptual sections are read first, then the hands-on steps.
-

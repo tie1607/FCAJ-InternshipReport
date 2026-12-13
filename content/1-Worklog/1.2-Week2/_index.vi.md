@@ -26,8 +26,6 @@ pre: " <b> 1.2. </b> "
 | 5 | - Cài AWS CLI v2, cấu hình profile và dùng STS AssumeRole để lấy credential tạm thời | 25/09/2026 | 25/09/2026 | https://000011.awsfcaj.com/1-introduce/, https://000011.awsfcaj.com/3-installcli/, https://000012.awsfcaj.com/2-aws-cli-access/ |
 | 6 | - Tạo AWS Budget, xem lại Cost Explorer và viết checklist bảo mật tài khoản | 26/09/2026 | 26/09/2026 | https://000007.awsfcaj.com/1-create-budget/, https://000034.awsfcaj.com/1-cost-explorer/ |
 
-Tuần này tập trung vào lý thuyết. Các liên kết tài liệu tham khảo trỏ tới phần giải thích khái niệm của từng lab FCJ; các bước thực hành được đọc để hiểu quy trình thay vì thực thi.
-
 ## Kết quả đạt được trong tuần 2
 
 - Vẽ được quan hệ giữa root user, user, group, role và policy.
@@ -78,6 +76,4 @@ aws ec2 describe-regions --profile learning
 - [Lab 30 - IAM Permission Boundaries](https://000030.awsfcaj.com/2-createpolicy/)
 - [Lab 44 - IAM Policies and Conditions](https://000044.awsfcaj.com/4-configure-iam-role-with-condition/3-condition/)
 - [Lab 34 - Cost Visualization and Analytics](https://000034.awsfcaj.com/1-cost-explorer/)
-
-Các lab trên là tài liệu chính thức của FCJ; phần lý thuyết được ưu tiên đọc trước khi thực hành.
 

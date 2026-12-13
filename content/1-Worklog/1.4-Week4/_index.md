@@ -26,14 +26,6 @@ pre: " <b> 1.4. </b> "
 | 5 | - Learn about versioning, delete markers, noncurrent versions, SSE-S3, and SSE-KMS | 08/10/2026 | 08/10/2026 | https://000057.awsfcaj.com/8-versioning/, https://000033.awsfcaj.com/3-create-kms/ |
 | 6 | - Learn about lifecycle transitions and expiration, replication, and cost control | 09/10/2026 | 09/10/2026 | https://000057.awsfcaj.com/9-moveobject/, https://000057.awsfcaj.com/10-s3ccr/ |
 
-This week focuses on theory. The reference material links point to the conceptual sections of each FCJ lab; the hands-on steps are read to understand the workflow rather than executed.
-
-
-
-
-
-
-
 ## Week 4 Achievements
 
 - Compared the S3 storage classes and could say when each one fits, based on access frequency and retrieval time.
@@ -71,5 +63,3 @@ aws s3api get-bucket-versioning --bucket BUCKET_NAME
 - [Lab 69 - S3 Security Best Practices](https://000069.awsfcaj.com/1-introduce/)
 - [Lab 69 - Block Public ACLs](https://000069.awsfcaj.com/5-blockpublicacls/)
 - [Lab 33 - Encryption with AWS KMS](https://000033.awsfcaj.com/3-create-kms/)
-
-The labs above are the official FCJ materials; the conceptual sections are read first, then the hands-on steps.

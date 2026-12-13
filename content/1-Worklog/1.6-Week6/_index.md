@@ -26,14 +26,6 @@ pre: " <b> 1.6. </b> "
 | 5 | - Learn about DynamoDB tables, items, partition keys, sort keys, Query, Scan, and GSIs | 21/10/2026 | 21/10/2026 | https://000060.awsfcaj.com/1-introduce/1.2-primarykey/, https://000060.awsfcaj.com/1-introduce/1.3-secondaryindexes/ |
 | 6 | - Learn about on-demand and provisioned capacity, TTL, backups, cost, and build a decision matrix | 22/10/2026 | 22/10/2026 | https://000060.awsfcaj.com/1-introduce/1.6-readwritecapacitymode/, https://000060.awsfcaj.com/1-introduce/1.5-readconsistency/, https://000039.awsfcaj.com/1-lhol/1.4/ |
 
-This week focuses on theory. The reference material links point to the conceptual sections of each FCJ lab; the hands-on steps are read to understand the workflow rather than executed.
-
-
-
-
-
-
-
 ## Week 6 Achievements
 
 - Built a decision matrix for RDS and DynamoDB based on query patterns, data shape, and consistency needs.
@@ -70,5 +62,4 @@ aws dynamodb describe-table --table-name TABLE_NAME
 - [Lab 115 - Scalability](https://000115.awsfcaj.com/5-scalability/)
 - [Lab 115 - High Availability](https://000115.awsfcaj.com/7-highavailability/)
 
-The labs above are the official FCJ materials; the conceptual sections are read first, then the hands-on steps.
 

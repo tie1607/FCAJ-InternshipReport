@@ -26,14 +26,6 @@ pre: " <b> 1.11. </b> "
 | 5 | - Learn about cost drivers: compute, storage, requests, data transfer, NAT, and logs | 21/11/2026 | 21/11/2026 | https://000064.awsfcaj.com/1-preparation/, https://000042.awsfcaj.com/1-what-is-savings-plan/ |
 | 6 | - Learn about trade-offs, Architecture Decision Records, and reference architectures | 23/11/2026 | 23/11/2026 | https://000034.awsfcaj.com/2-filter-and-group/, https://000040.awsfcaj.com/3-costandusageanalysis/3.3-taggingandcost/ |
 
-This week focuses on theory. The reference material links point to the conceptual sections of each FCJ lab; the hands-on steps are read to understand the workflow rather than executed.
-
-
-
-
-
-
-
 ## Week 11 Achievements
 
 - Completed a sample Well-Architected checklist and identified the pillar that was weakest in the reviewed design.
@@ -72,6 +64,4 @@ aws health describe-events
 - [Lab 44 - Introduction about IAM](https://000044.awsfcaj.com/1-iam-intro/)
 - [Lab 64 - Cost and Usage Governance](https://000064.awsfcaj.com/1-preparation/)
 - [Lab 101 - Well-Architected Integration](https://000101.awsfcaj.com/5-well-architected-integration/)
-
-The labs above are the official FCJ materials; the conceptual sections are read first, then the hands-on steps.
 

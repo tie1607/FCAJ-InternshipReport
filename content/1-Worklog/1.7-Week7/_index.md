@@ -26,14 +26,6 @@ pre: " <b> 1.7. </b> "
 | 5 | - Learn about Lambda execution roles, least privilege, and using the AWS SDK with DynamoDB | 27/10/2026 | 27/10/2026 | https://000078.awsfcaj.com/2-resize-image-function/2-3-create-policy-access-s3/ |
 | 6 | - Learn about error handling, retries, idempotency, and synchronous versus asynchronous invocation | 28/10/2026 | 28/10/2026 | https://000047.awsfcaj.com/5-error-handling/, https://000083.awsfcaj.com/2-create-sqs-and-sns/ |
 
-This week focuses on theory. The reference material links point to the conceptual sections of each FCJ lab; the hands-on steps are read to understand the workflow rather than executed.
-
-
-
-
-
-
-
 ## Week 7 Achievements
 
 - Drew the sequence `Client → API Gateway → Lambda → DynamoDB` and labelled the role of each component.
@@ -72,6 +64,3 @@ aws apigatewayv2 get-apis
 - [Lab 78 - Serverless Backend with Lambda, S3, DynamoDB](https://000078.awsfcaj.com/1-introduce/)
 - [Lab 83 - Event Processing with SQS and SNS](https://000083.awsfcaj.com/2-create-sqs-and-sns/)
 - [Lab 135 - Frontend Integration with API Gateway](https://000135.awsfcaj.com/2-config-api-gw/)
-
-The labs above are the official FCJ materials; the conceptual sections are read first, then the hands-on steps.
-

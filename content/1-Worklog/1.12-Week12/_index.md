@@ -26,14 +26,6 @@ pre: " <b> 1.12. </b> "
 | 5 | - Review security and operations: least-privilege IAM roles, WAF rules, CloudWatch alarms → SNS, CloudTrail, IAM Access Analyzer | 27/11/2026 | 27/11/2026 | https://000026.awsfcaj.com/3-useawswaf/3.1-createswebacl/, https://000085.awsfcaj.com/2-cloudwatch-monitor/, https://000139.awsfcaj.com/2-build-sam-pipeline/ |
 | 6 | - Review IaC with AWS SAM/CloudFormation (4 stacks), cost with Budgets/Cost Explorer, and write the cleanup plan, final diagrams, ADRs, and reflection | 29/11/2026 | 29/11/2026 | https://000080.awsfcaj.com/4-config-api-gw/, https://000035.awsfcaj.com/4-createdatacatalog/, https://000072.awsfcaj.com/1-introduce/ |
 
-This week focuses on theory. The reference material links point to the conceptual sections of each FCJ lab; the hands-on steps are read to understand the workflow rather than executed.
-
-
-
-
-
-
-
 ## Week 12 Achievements
 
 - Completed the Student Market architecture diagram and the data-flow explanation for both the API flow and the image upload flow.
@@ -141,6 +133,3 @@ aws logs filter-log-events --log-group-name LOG_GROUP --filter-pattern "ERROR"
 - [Lab 135 - Frontend Integration with API Gateway](https://000135.awsfcaj.com/2-config-api-gw/)
 - [Lab 137 - Content Delivery Setup with CloudFront](https://000137.awsfcaj.com/4-create-cloud-front/)
 - [Lab 139 - DevOps for Document Management System](https://000139.awsfcaj.com/2-build-sam-pipeline/)
-
-The labs above are the official FCJ materials; the conceptual sections are read first, then the hands-on steps.
-

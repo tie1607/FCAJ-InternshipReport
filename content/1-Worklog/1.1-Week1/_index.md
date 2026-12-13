@@ -26,8 +26,6 @@ pre: " <b> 1.1. </b> "
 | 5 | - Open the AWS Console, select a Region, find services, and open the Billing dashboard; review the AWS Free Tier and pricing pages | 18/09/2026 | 18/09/2026 | https://000009.awsfcaj.com/2-access-support/2.1-support-types/, https://000007.awsfcaj.com/2-cost-budgets/ |
 | 6 | - Draw a mind map of the AWS service groups and write a comparison table of on-premises versus cloud | 21/09/2026 | 21/09/2026 | https://cloudjourney.awsfcaj.com/1-explore/, https://000001.awsfcaj.com/ |
 
-This week focuses on theory. The reference material links point to the conceptual sections of each FCJ lab; the hands-on steps are read to understand the workflow rather than executed.
-
 ## Week 1 Achievements
 
 - Understood what AWS is and mastered the basic service groups:
@@ -68,5 +66,4 @@ aws ec2 describe-regions --profile learning
 - [Lab 9 - Getting Help with AWS Support](https://000009.awsfcaj.com/1-support-plans/)
 - [Explore AWS Services (FCJ track 1)](https://cloudjourney.awsfcaj.com/1-explore/)
 
-The labs above are the official FCJ materials; the conceptual sections are read first, then the hands-on steps.
 

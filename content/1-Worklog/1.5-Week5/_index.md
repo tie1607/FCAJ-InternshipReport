@@ -26,14 +26,6 @@ pre: " <b> 1.5. </b> "
 | 5 | - Learn about stateful Security Groups and stateless Network ACLs | 14/10/2026 | 14/10/2026 | https://000003.awsfcaj.com/2-firewallinvpc/2.1-securitygroup/, https://000003.awsfcaj.com/2-firewallinvpc/2.2-networkacls/ |
 | 6 | - Learn about VPC Endpoints: S3 Gateway and Interface Endpoints, their DNS behaviour, connectivity, and cost | 15/10/2026 | 15/10/2026 | https://000111.awsfcaj.com/3-s3-vpc/, https://000111.awsfcaj.com/4-s3-onprem/4.2-create-interface-enpoint/, https://000111.awsfcaj.com/5-policy/ |
 
-This week focuses on theory. The reference material links point to the conceptual sections of each FCJ lab; the hands-on steps are read to understand the workflow rather than executed.
-
-
-
-
-
-
-
 ## Week 5 Achievements
 
 - Completed an IP plan and drew a two-AZ VPC diagram with public and private subnets.
@@ -70,6 +62,4 @@ aws ec2 describe-vpc-endpoints
 - [Lab 92 - VPC Endpoints for AWS Services](https://000092.awsfcaj.com/6-vpcendpointaws/)
 - [Lab 111 - Access S3 from a VPC](https://000111.awsfcaj.com/3-s3-vpc/)
 - [Lab 111 - VPC Endpoint Policies](https://000111.awsfcaj.com/5-policy/)
-
-The labs above are the official FCJ materials; the conceptual sections are read first, then the hands-on steps.
 

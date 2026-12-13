@@ -26,8 +26,6 @@ pre: " <b> 1.3. </b> "
 | 5 | - Học về Security Group, IAM instance profile, các cách kết nối SSH và Elastic IP | 01/10/2026 | 01/10/2026 | https://000048.awsfcaj.com/3-iamroleec2/, https://000058.awsfcaj.com/3-accessibilitytoinstances/ |
 | 6 | - Học về vòng đời EC2: launch, reboot, stop, start, terminate và chi phí của địa chỉ public IPv4 | 02/10/2026 | 02/10/2026 | https://000004.awsfcaj.com/5-amazonec2basic/, https://000004.awsfcaj.com/8-costusagegovernance/ |
 
-Tuần này tập trung vào lý thuyết. Các liên kết tài liệu tham khảo trỏ tới phần giải thích khái niệm của từng lab FCJ; các bước thực hành được đọc để hiểu quy trình thay vì thực thi.
-
 ## Kết quả đạt được trong tuần 3
 
 - Vẽ được sơ đồ quan hệ giữa EC2, AMI, EBS volume, Security Group và IAM role.
@@ -69,6 +67,4 @@ aws ssm describe-instance-information --region ap-southeast-1
 - [Lab 48 - IAM Roles for EC2](https://000048.awsfcaj.com/3-iamroleec2/)
 - [Lab 58 - Systems Manager Session Manager](https://000058.awsfcaj.com/3-accessibilitytoinstances/)
 - [Lab 88 - EBS Data Lifecycle Manager](https://000088.awsfcaj.com/3-singlepolicyschedule/)
-
-Các lab trên là tài liệu chính thức của FCJ; phần lý thuyết được ưu tiên đọc trước khi thực hành.
 

@@ -26,14 +26,6 @@ pre: " <b> 1.2. </b> "
 | 5 | - Install AWS CLI v2, configure a profile, and use STS AssumeRole to obtain temporary credentials | 25/09/2026 | 25/09/2026 | https://000011.awsfcaj.com/1-introduce/, https://000011.awsfcaj.com/3-installcli/, https://000012.awsfcaj.com/2-aws-cli-access/ |
 | 6 | - Create an AWS Budget, review Cost Explorer, and write an account-security checklist | 26/09/2026 | 26/09/2026 | https://000007.awsfcaj.com/1-create-budget/, https://000034.awsfcaj.com/1-cost-explorer/ |
 
-This week focuses on theory. The reference material links point to the conceptual sections of each FCJ lab; the hands-on steps are read to understand the workflow rather than executed.
-
-
-
-
-
-
-
 ## Week 2 Achievements
 
 - Mapped the relationships among the root user, IAM users, groups, roles, and policies with a diagram.
@@ -83,6 +75,3 @@ aws ec2 describe-regions --profile learning
 - [Lab 30 - IAM Permission Boundaries](https://000030.awsfcaj.com/2-createpolicy/)
 - [Lab 44 - IAM Policies and Conditions](https://000044.awsfcaj.com/4-configure-iam-role-with-condition/3-condition/)
 - [Lab 34 - Cost Visualization and Analytics](https://000034.awsfcaj.com/1-cost-explorer/)
-
-The labs above are the official FCJ materials; the conceptual sections are read first, then the hands-on steps.
-

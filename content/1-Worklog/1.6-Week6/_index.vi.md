@@ -26,8 +26,6 @@ pre: " <b> 1.6. </b> "
 | 5 | - Học về DynamoDB table, item, partition key, sort key, Query, Scan và GSI | 21/10/2026 | 21/10/2026 | https://000060.awsfcaj.com/1-introduce/1.2-primarykey/, https://000060.awsfcaj.com/1-introduce/1.3-secondaryindexes/ |
 | 6 | - Học về on-demand và provisioned capacity, TTL, backup, chi phí và lập bảng quyết định | 22/10/2026 | 22/10/2026 | https://000060.awsfcaj.com/1-introduce/1.6-readwritecapacitymode/, https://000060.awsfcaj.com/1-introduce/1.5-readconsistency/, https://000039.awsfcaj.com/1-lhol/1.4/ |
 
-Tuần này tập trung vào lý thuyết. Các liên kết tài liệu tham khảo trỏ tới phần giải thích khái niệm của từng lab FCJ; các bước thực hành được đọc để hiểu quy trình thay vì thực thi.
-
 ## Kết quả đạt được trong tuần 6
 
 - Lập được bảng quyết định giữa RDS và DynamoDB dựa trên query pattern, hình dạng dữ liệu và yêu cầu nhất quán.
@@ -64,6 +62,3 @@ aws dynamodb describe-table --table-name TABLE_NAME
 - [Lab 39 - Advanced Applications with Amazon DynamoDB](https://000039.awsfcaj.com/1-lhol/)
 - [Lab 115 - Scalability](https://000115.awsfcaj.com/5-scalability/)
 - [Lab 115 - High Availability](https://000115.awsfcaj.com/7-highavailability/)
-
-Các lab trên là tài liệu chính thức của FCJ; phần lý thuyết được ưu tiên đọc trước khi thực hành.
-
